@@ -53,11 +53,11 @@ const faqs = [
   },
   {
     q: 'Qual a capacidade de público da Casa Fratello?',
-    a: 'A Casa Fratello acomoda confortavelmente até 250 convidados no formato banquete sentado com pista de dança, ou até 300 pessoas no formato coquetel / lounge. O espaço também é adaptável para eventos intimistas a partir de 30 a 50 pessoas.'
+    a: 'A Casa Fratello acomoda confortavelmente até 120 pessoas sentadas e 150 no formato híbrido, atendendo também celebrações intimistas a partir de 40 pessoas.'
   },
   {
     q: 'O mobiliário do salão já está incluído no aluguel do espaço?',
-    a: 'Sim! Ao realizar seu evento na Casa Fratello, você já conta com mesas redondas e imperiais, cadeiras nobres para todos os convidados, bistrôs para a área de recepção e sofás de lounge sem custos extras de locação.'
+    a: 'Sim. A Casa Fratello dispõe de mesas, cadeiras, móveis, tapetes e lounge para compor diferentes formatos de evento. A distribuição e a quantidade do mobiliário são definidas conforme o número de convidados, a proposta de ambientação e o pacote contratado.'
   },
   {
     q: 'Cobram taxa de rolha caso eu queira levar minhas próprias bebidas?',

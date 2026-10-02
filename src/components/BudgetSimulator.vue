@@ -1,11 +1,11 @@
 <template>
-  <section id="simulador" class="section bg-alt">
+  <section id="simulador" class="section">
     <div class="container">
       <div style="text-align: center;">
         <div class="section-badge">Planejamento Inteligente</div>
         <h2 class="section-title">Monte o Cenário do <span class="highlight">Seu Grande Dia</span></h2>
         <p class="section-subtitle">
-          Personalize as etapas abaixo para calcular as necessidades do seu evento e receber um orçamento detalhado diretamente pelo WhatsApp correspondente.
+          Personalize as etapas abaixo para nos contar sobre o seu evento. Ao finalizar, as informações serão encaminhadas à equipe responsável, e um de nossos consultores entrará em contato para compreender os detalhes e orientar os próximos passos.
         </p>
       </div>
 
@@ -14,7 +14,35 @@
           <!-- Passos Interativos -->
           <div class="simulator-steps">
             
-            <!-- Passo 1: Necessidade -->
+            <!-- Campos Iniciais: Data Prevista & Local -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <div class="sim-field-group">
+                <label class="step-label" for="vueSimEventDate" style="margin-bottom: 8px; display: block;">Data Prevista do Evento</label>
+                <div class="sim-input-wrapper">
+                  <input 
+                    type="date" 
+                    id="vueSimEventDate" 
+                    v-model="state.date" 
+                    class="sim-input"
+                  >
+                </div>
+              </div>
+
+              <div class="sim-field-group" v-if="state.scope !== 'cf'">
+                <label class="step-label" for="vueSimVenueInput" style="margin-bottom: 8px; display: block;">Local Previsto do Evento</label>
+                <div class="sim-input-wrapper">
+                  <input 
+                    type="text" 
+                    id="vueSimVenueInput" 
+                    v-model="state.venue" 
+                    placeholder="Ex: Sítio, condomínio, empresa ou cidade" 
+                    class="sim-input"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Passo 1: O que você precisa? -->
             <div>
               <div class="step-label">Passo 1 • O que você precisa?</div>
               <div class="step-options-grid">
@@ -22,7 +50,7 @@
                   v-for="opt in scopeOptions" 
                   :key="opt.val"
                   :class="['step-option-btn', { active: state.scope === opt.val }]"
-                  @click="state.scope = opt.val"
+                  @click="handleScopeChange(opt.val)"
                 >
                   <span class="step-option-icon">{{ opt.icon }}</span>
                   <span>{{ opt.label }}</span>
@@ -30,12 +58,12 @@
               </div>
             </div>
 
-            <!-- Passo 2: Ocasião -->
+            <!-- Passo 2: Tipo de Celebração / Evento -->
             <div>
               <div class="step-label">Passo 2 • Tipo de Celebração</div>
               <div class="step-options-grid">
                 <button 
-                  v-for="evt in eventTypes" 
+                  v-for="evt in currentEventOptions" 
                   :key="evt.val"
                   :class="['step-option-btn', { active: state.event === evt.val }]"
                   @click="state.event = evt.val"
@@ -59,26 +87,33 @@
                 </div>
                 <input 
                   type="range" 
-                  min="30" 
-                  max="250" 
+                  :min="30" 
+                  :max="maxGuests" 
                   step="5" 
                   v-model.number="state.guests" 
                   class="range-slider"
                 >
                 <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--texto-mutado); margin-top: 8px;">
-                  <span>30 (Intimista / Reunião)</span>
-                  <span>100 (Médio Porte)</span>
-                  <span>250 (Capacidade Máxima Casa Fratello)</span>
+                  <template v-if="state.scope === 'cf'">
+                    <span>40 (Intimista)</span>
+                    <span>120 (Sentadas)</span>
+                    <span>150 (Formato Híbrido)</span>
+                  </template>
+                  <template v-else>
+                    <span>30 (Pequeno Porte)</span>
+                    <span>150 (Médio Porte)</span>
+                    <span>250+ (Grande Porte / Feiras)</span>
+                  </template>
                 </div>
               </div>
             </div>
 
-            <!-- Passo 4: Estilo de Cardápio Desejado -->
+            <!-- Passo 4: Formato Gastronômico -->
             <div>
-              <div class="step-label">Passo 4 • Formato Gastronômico Preferido</div>
+              <div class="step-label">Passo 4 • Formato Gastronômico</div>
               <div class="step-options-grid">
                 <button 
-                  v-for="menu in menuStyles" 
+                  v-for="menu in currentMenuOptions" 
                   :key="menu.val"
                   :class="['step-option-btn', { active: state.menu === menu.val }]"
                   @click="state.menu = menu.val"
@@ -100,25 +135,33 @@
 
             <div class="summary-items">
               <div class="summary-row">
+                <span class="summary-row-label">Modalidade:</span>
+                <span class="summary-row-val">{{ summaryData.scopeName }}</span>
+              </div>
+              <div class="summary-row">
                 <span class="summary-row-label">Tipo de Evento:</span>
                 <span class="summary-row-val">{{ state.event }}</span>
               </div>
               <div class="summary-row">
-                <span class="summary-row-label">Participantes / Convidados:</span>
-                <span class="summary-row-val">{{ state.guests }} pessoas</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-row-label">Formato do Cardápio:</span>
-                <span class="summary-row-val">{{ state.menu }}</span>
+                <span class="summary-row-label">Data Prevista:</span>
+                <span class="summary-row-val">{{ formattedDate }}</span>
               </div>
               <div class="summary-row">
                 <span class="summary-row-label">Local Previsto:</span>
-                <span class="summary-row-val">{{ summaryData.venue }}</span>
+                <span class="summary-row-val">{{ venueDisplay }}</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Participantes:</span>
+                <span class="summary-row-val">{{ state.guests }} pessoas</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Formato Gastronômico:</span>
+                <span class="summary-row-val">{{ state.menu }}</span>
               </div>
             </div>
 
             <div class="summary-recommended-box">
-              <strong>Vantagens:</strong> {{ summaryData.benefits }}
+              {{ summaryData.benefits }}
             </div>
 
             <a 
@@ -134,7 +177,7 @@
               <span>Solicitar Orçamento no WhatsApp</span>
             </a>
             <p style="font-size: 0.75rem; text-align: center; color: var(--texto-mutado); margin-top: 10px;">
-              Resposta rápida • Proposta detalhada sem compromisso
+              Resposta rápida • Atendimento humanizado sem compromisso
             </p>
           </div>
         </div>
@@ -147,59 +190,123 @@
 import { reactive, computed } from 'vue'
 
 const props = defineProps({
-  gastroPhone: { type: String, default: '5551999990001' },
-  espacoPhone: { type: String, default: '5551999990002' }
+  gastroPhone: { type: String, default: '5551991314007' },
+  espacoPhone: { type: String, default: '5551991658385' }
 })
 
 const state = reactive({
-  scope: 'combo',
+  scope: 'cf',
   event: 'Casamento',
-  guests: 120,
-  menu: 'Jantar Franco-Americano'
+  date: '',
+  venue: '',
+  guests: 100,
+  menu: 'Buffet'
 })
 
 const scopeOptions = [
-  { val: 'combo', label: 'Combo Casa Fratello (Espaço + Buffet)', icon: '✨' },
-  { val: 'gastro', label: 'Gastronomia Externa (meu local)', icon: '🍷' },
-  { val: 'coffeebreak', label: 'Coffee Break Corporativo', icon: '☕' }
+  { val: 'cf', label: 'Casa Fratello (Evento completo)', icon: '🏛️' },
+  { val: 'gastro', label: 'Fratello Gastronomia (No local do seu evento)', icon: '🍷' },
+  { val: 'corp', label: 'Corporativo', icon: '💼' }
 ]
 
-const eventTypes = [
+const socialEvents = [
   { val: 'Casamento', label: 'Casamento', icon: '💍' },
-  { val: 'Festa de 15 Anos', label: '15 Anos', icon: '👑' },
+  { val: '15 Anos', label: '15 Anos', icon: '👑' },
   { val: 'Formatura', label: 'Formatura', icon: '🎓' },
-  { val: 'Coffee Break / Corporativo', label: 'Corporativo / Coffee', icon: '💼' },
-  { val: 'Aniversário / Bodas', label: 'Aniversário / Bodas', icon: '🥂' }
+  { val: 'Aniversário', label: 'Aniversário', icon: '🎂' },
+  { val: 'Bodas', label: 'Bodas', icon: '🥂' }
 ]
 
-const menuStyles = [
-  { val: 'Jantar Franco-Americano', label: 'Franco-Americano', icon: '🍽️' },
-  { val: 'Jantar Empratado Especial', label: 'Empratado Gourmet', icon: '🍷' },
-  { val: 'Ilhas Gastronômicas & Finger Food', label: 'Ilhas & Finger Food', icon: '🧀' },
-  { val: 'Coffee Break Premium & Viennoiserie', label: 'Coffee Break & Pâtisserie', icon: '☕' },
-  { val: 'Coquetel & Bar de Drinks', label: 'Coquetel & Drinks', icon: '🍸' }
+const corpEvents = [
+  { val: 'Reunião ou Treinamento', label: 'Reunião ou Treinamento', icon: '📊' },
+  { val: 'Palestra ou Seminário', label: 'Palestra ou Seminário', icon: '🎙️' },
+  { val: 'Congresso ou Convenção', label: 'Congresso ou Convenção', icon: '🏷️' },
+  { val: 'Feira ou Stand', label: 'Feira ou Stand', icon: '🎪' },
+  { val: 'Lançamento ou Ativação de Marca', label: 'Lançamento ou Ativação de Marca', icon: '📢' },
+  { val: 'Confraternização Corporativa', label: 'Confraternização Corporativa', icon: '🥂' }
 ]
+
+const socialMenus = [
+  { val: 'Coffee', label: 'Coffee', icon: '☕' },
+  { val: 'Finger food', label: 'Finger food', icon: '🍢' },
+  { val: 'Buffet', label: 'Buffet', icon: '🍽️' },
+  { val: 'Empratado', label: 'Empratado', icon: '🍷' },
+  { val: 'Mesas Gourmet', label: 'Mesas Gourmet', icon: '🥐' }
+]
+
+const corpMenus = [
+  { val: 'Welcome Coffee & Coffee Break', label: 'Welcome Coffee & Coffee Break', icon: '☕' },
+  { val: 'Brunch & Mesas Gourmet', label: 'Brunch & Mesas Gourmet', icon: '🥐' },
+  { val: 'Coquetel & Finger Food', label: 'Coquetel & Finger Food', icon: '🍸' },
+  { val: 'Almoço ou Jantar Executivo', label: 'Almoço ou Jantar Executivo', icon: '🍽️' },
+  { val: 'Coffee Station / Serviço Contínuo', label: 'Coffee Station / Serviço Contínuo', icon: '🫖' },
+  { val: 'Atendimento VIP / Camarim', label: 'Atendimento VIP / Camarim', icon: '⭐' }
+]
+
+const currentEventOptions = computed(() => {
+  return state.scope === 'corp' ? corpEvents : socialEvents
+})
+
+const currentMenuOptions = computed(() => {
+  return state.scope === 'corp' ? corpMenus : socialMenus
+})
+
+const maxGuests = computed(() => {
+  return state.scope === 'cf' ? 150 : 300
+})
+
+function handleScopeChange(val) {
+  state.scope = val
+  if (val === 'cf') {
+    state.venue = 'Casa Fratello - Cachoeirinha'
+    if (state.guests > 150) state.guests = 120
+  }
+  // Verificar se o evento selecionado existe na nova lista
+  const evtExists = currentEventOptions.value.some(e => e.val === state.event)
+  if (!evtExists) {
+    state.event = currentEventOptions.value[0].val
+  }
+  // Verificar se o menu selecionado existe na nova lista
+  const menuExists = currentMenuOptions.value.some(m => m.val === state.menu)
+  if (!menuExists) {
+    state.menu = currentMenuOptions.value[0].val
+  }
+}
+
+const formattedDate = computed(() => {
+  if (!state.date) return 'A definir'
+  const parts = state.date.split('-')
+  if (parts.length === 3) {
+    return `${parts[2]}/${parts[1]}/${parts[0]}`
+  }
+  return state.date
+})
+
+const venueDisplay = computed(() => {
+  if (state.scope === 'cf') return 'Casa Fratello - Cachoeirinha'
+  return state.venue.trim() || 'No local da sua preferência'
+})
 
 const summaryData = computed(() => {
-  if (state.scope === 'combo') {
+  if (state.scope === 'cf') {
     return {
-      title: 'Combo Casa Fratello (Espaço + Buffet)',
-      venue: 'Salão Nobre Casa Fratello (Cachoeirinha)',
-      benefits: 'Salão 100% climatizado com mobiliário nobre incluso, suíte privativa de noiva/debutante, isolamento acústico na pista de dança e buffet completo com degustação prévia.',
+      title: 'Casa Fratello (Evento completo)',
+      scopeName: 'Casa Fratello',
+      benefits: 'Experiência Casa Fratello: espaço climatizado, gastronomia própria, bebidas, mobiliário, equipe de atendimento, DJ, iluminação, pista de dança, lounge e espaço reservado para o anfitrião. A composição final dos serviços será definida conforme o formato e o pacote escolhido.',
       targetPhone: props.espacoPhone
     }
   } else if (state.scope === 'gastro') {
     return {
-      title: 'Fratello Gastronomia (Buffet Externo)',
-      venue: 'No local escolhido pelo cliente (RS)',
-      benefits: 'Menu 100% autoral pelo Chef, louças finas, sousplats, degustação prévia e equipe completa de garçons e apoio à copa.',
+      title: 'Fratello Gastronomia',
+      scopeName: 'Fratello Gastronomia (Externo)',
+      benefits: 'Experiência Fratello Gastronomia: gastronomia e bebidas personalizadas, equipe completa e operação planejada de acordo com o perfil do evento e a estrutura disponível no local. A composição final dos serviços será definida após a análise das informações e necessidades do projeto.',
       targetPhone: props.gastroPhone
     }
   } else {
     return {
-      title: 'Coffee Break & Brunch Corporativo',
-      venue: 'Na sua empresa ou na Casa Fratello',
-      benefits: 'Cafés especiais em grãos moídos na hora, croissants folhados artesanais, mini quiches assadas, frutas laminadas, sucos naturais e pontualidade britânica para sua equipe.',
+      title: 'Experiência Corporativa Fratello',
+      scopeName: 'Corporativo & Catering',
+      benefits: 'Experiência Corporativa Fratello: menu personalizado, apresentação alinhada ao perfil da empresa, equipe treinada e operação planejada conforme a programação, o número de participantes e a estrutura do local. A composição final dos serviços será definida de acordo com as necessidades do evento.',
       targetPhone: props.gastroPhone
     }
   }
@@ -207,17 +314,16 @@ const summaryData = computed(() => {
 
 const whatsAppUrl = computed(() => {
   const phone = summaryData.value.targetPhone
-  const scopeText = state.scope === 'combo' ? 'Combo Casa Fratello (Espaço + Buffet Próprio)' :
-                   state.scope === 'gastro' ? 'Gastronomia Externa (Buffet para meu local)' : 'Coffee Break Corporativo'
-
   const message = 
     `Olá equipe Fratello!\n\n` +
     `Gostaria de uma proposta personalizada para o meu evento:\n` +
-    `• Modalidade: ${scopeText}\n` +
+    `• Modalidade: ${summaryData.value.title}\n` +
     `• Tipo de Evento: ${state.event}\n` +
-    `• Participantes / Convidados: ${state.guests} pessoas\n` +
-    `• Estilo de Menu Desejado: ${state.menu}\n` +
-    `\nPoderiam verificar disponibilidade de datas e me enviar os detalhes? Obrigado!`
+    `• Data Prevista: ${formattedDate.value}\n` +
+    `• Local Previsto: ${venueDisplay.value}\n` +
+    `• Participantes Estimados: ${state.guests} pessoas\n` +
+    `• Formato Gastronômico: ${state.menu}\n\n` +
+    `Poderiam verificar disponibilidade e me enviar os detalhes? Obrigado!`
 
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
 })

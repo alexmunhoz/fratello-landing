@@ -2,10 +2,10 @@
   <section class="section bg-alt" id="depoimentos">
     <div class="container">
       <div style="text-align: center;">
-        <div class="section-badge">Depoimentos & Carinho</div>
-        <h2 class="section-title">A Confiança de Quem Viveu o <span class="highlight">Sonho Real</span></h2>
+        <div class="section-badge">Depoimentos</div>
+        <h2 class="section-title">Experiências que Contam a <span class="highlight">Nossa História</span></h2>
         <p class="section-subtitle">
-          Veja a experiência de casais, famílias e empresas que escolheram a Fratello para assinar seus momentos mais marcantes.
+          Conheça a experiência de clientes, empresas e parceiros que confiaram à Fratello a realização de seus eventos, dentro ou fora da Casa Fratello.
         </p>
       </div>
 

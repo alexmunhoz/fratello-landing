@@ -18,11 +18,6 @@
         :espacoInsta="contacts.espacoInsta"
       />
 
-      <!-- Seção Coffee Break Corporativo -->
-      <CoffeeBreakSection 
-        :gastroPhone="contacts.gastroPhone"
-      />
-
       <!-- Simulador Interativo Monte seu Evento -->
       <BudgetSimulator 
         :gastroPhone="contacts.gastroPhone"
@@ -69,7 +64,6 @@ import './styles/main.css'
 import HeaderNav from './components/HeaderNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import DualChannels from './components/DualChannels.vue'
-import CoffeeBreakSection from './components/CoffeeBreakSection.vue'
 import BudgetSimulator from './components/BudgetSimulator.vue'
 import Gallery from './components/Gallery.vue'
 import VenueHighlights from './components/VenueHighlights.vue'
@@ -80,12 +74,12 @@ import FloatingWhatsApp from './components/FloatingWhatsApp.vue'
 
 // Contatos Oficiais editáveis
 const contacts = reactive({
-  gastroPhone: '5551999990001',
-  gastroDisplay: '(51) 99999-0001',
-  gastroInsta: 'fratellogastronomia',
-  espacoPhone: '5551999990002',
-  espacoDisplay: '(51) 99999-0002',
-  espacoInsta: 'casafratello'
+  gastroPhone: '5551991314007',
+  gastroDisplay: '(51) 99131-4007',
+  gastroInsta: 'fratello.gastronomia',
+  espacoPhone: '5551991658385',
+  espacoDisplay: '(51) 99165-8385',
+  espacoInsta: 'fratello.eventos'
 })
 </script>
 

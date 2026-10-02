@@ -10,14 +10,18 @@
     <div class="floating-whatsapp-menu" :class="{ active: isOpen }">
       <div class="floating-menu-header">Fale com a equipe Fratello:</div>
       <a :href="`https://wa.me/${gastroPhone}?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Fratello%20Gastronomia%20(buffet%20para%20eventos).`" target="_blank" rel="noopener noreferrer" class="floating-menu-item">
-        <div class="floating-menu-icon">🍷</div>
+        <div class="floating-menu-icon">
+          <img src="/assets/img/instagram-gastronomia.jpg" alt="@fratello.gastronomia" class="floating-menu-img">
+        </div>
         <div class="floating-menu-text">
           <h5>Fratello Gastronomia</h5>
           <p>Cardápios, buffet & catering externo</p>
         </div>
       </a>
       <a :href="`https://wa.me/${espacoPhone}?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20para%20a%20Casa%20Fratello%20em%20Cachoeirinha.`" target="_blank" rel="noopener noreferrer" class="floating-menu-item">
-        <div class="floating-menu-icon" style="background: var(--terracota);">🏛️</div>
+        <div class="floating-menu-icon">
+          <img src="/assets/img/instagram-eventos.jpg" alt="@fratello.eventos" class="floating-menu-img">
+        </div>
         <div class="floating-menu-text">
           <h5>Casa Fratello (Salão)</h5>
           <p>Aluguel do espaço, visitas e datas</p>
@@ -31,8 +35,8 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 defineProps({
-  gastroPhone: { type: String, default: '5551999990001' },
-  espacoPhone: { type: String, default: '5551999990002' }
+  gastroPhone: { type: String, default: '5551991314007' },
+  espacoPhone: { type: String, default: '5551991658385' }
 })
 
 const isOpen = ref(false)

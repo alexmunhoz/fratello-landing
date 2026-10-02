@@ -6,8 +6,9 @@
   <title>Fratello Gastronomia & Casa Fratello | Eventos & Salão de Festas em Cachoeirinha</title>
   <meta name="description" content="Gastronomia autoral para eventos memoráveis e o salão de festas exclusivo Casa Fratello em Cachoeirinha - RS. Casamentos, 15 anos, formaturas e corporativos.">
   
-  <!-- Favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' fill='%23992D20'>🍷</text></svg>">
+  <!-- Favicon Oficial Fratello -->
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
 
   <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +16,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Estilos Principais -->
-  <link rel="stylesheet" href="src/styles/main.css">
+  <link rel="stylesheet" href="src/styles/main.css?v=2">
+
+  <!-- Carregamento Default Imediato: Modo Noturno -->
+  <script>
+    (function() {
+      var t = localStorage.getItem('fratello_theme_v2') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
 
@@ -33,10 +42,9 @@
       <!-- Menu Desktop -->
       <nav>
         <ul class="nav-menu">
-          <li><a href="#sobre" class="nav-link">A Fratello</a></li>
+          <li><a href="#inicio" class="nav-link">A Fratello</a></li>
           <li><a href="#nichos" class="nav-link">Serviços</a></li>
           <li><a href="#simulador" class="nav-link">Monte seu Evento</a></li>
-          <li><a href="#coffeebreak" class="nav-link">Coffee Break</a></li>
           <li><a href="#galeria" class="nav-link">Galeria</a></li>
           <li><a href="#estrutura" class="nav-link">Casa Fratello</a></li>
           <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
@@ -59,17 +67,21 @@
           </button>
 
           <div class="dropdown-menu" id="dropdownMenu">
-            <!-- Canal 1: Gastronomia & Coffee Break -->
-            <a href="https://wa.me/5551999990001?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia%20(buffet%20ou%20coffee%20break)." target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <div class="dropdown-item-icon">🍷</div>
+            <!-- Canal 1: Gastronomia -->
+            <a href="https://wa.me/5551991314007?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia." target="_blank" rel="noopener noreferrer" class="dropdown-item">
+              <div class="dropdown-item-icon">
+                <img src="assets/img/instagram-gastronomia.jpg" alt="@fratello.gastronomia" class="dropdown-item-img">
+              </div>
               <div>
-                <div class="dropdown-item-title">Fratello Gastronomia & Coffee Break</div>
-                <div class="dropdown-item-desc">Buffet externo, jantares e coffee break corporativo.</div>
+                <div class="dropdown-item-title">Fratello Gastronomia</div>
+                <div class="dropdown-item-desc">Buffet externo, catering e jantares personalizados.</div>
               </div>
             </a>
             <!-- Canal 2: Casa Fratello -->
-            <a href="https://wa.me/5551999990002?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20para%20o%20sal%C3%A3o%20Casa%20Fratello%20em%20Cachoeirinha." target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <div class="dropdown-item-icon">🏛️</div>
+            <a href="https://wa.me/5551991658385?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20para%20o%20sal%C3%A3o%20Casa%20Fratello%20em%20Cachoeirinha." target="_blank" rel="noopener noreferrer" class="dropdown-item">
+              <div class="dropdown-item-icon">
+                <img src="assets/img/instagram-eventos.jpg" alt="@fratello.eventos" class="dropdown-item-img">
+              </div>
               <div>
                 <div class="dropdown-item-title">Casa Fratello (Espaço + Buffet)</div>
                 <div class="dropdown-item-desc">Eventos completos com gastronomia própria em Cachoeirinha.</div>
@@ -108,10 +120,9 @@
         <button id="closeDrawerBtn" style="color: var(--texto); font-size: 1.5rem; line-height: 1;">&times;</button>
       </div>
       <ul class="mobile-drawer-links">
-        <li><a href="#sobre" class="drawer-nav-item">A Fratello</a></li>
+        <li><a href="#inicio" class="drawer-nav-item">A Fratello</a></li>
         <li><a href="#nichos" class="drawer-nav-item">Serviços</a></li>
         <li><a href="#simulador" class="drawer-nav-item">Monte seu Evento</a></li>
-        <li><a href="#coffeebreak" class="drawer-nav-item">Coffee Break Corporativo</a></li>
         <li><a href="#galeria" class="drawer-nav-item">Galeria de Fotos</a></li>
         <li><a href="#estrutura" class="drawer-nav-item">Casa Fratello</a></li>
         <li><a href="#depoimentos" class="drawer-nav-item">Depoimentos</a></li>
@@ -119,10 +130,10 @@
       </ul>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px;">
-      <a href="https://wa.me/5551999990001?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia%20ou%20Coffee%20Break." target="_blank" class="btn btn-whatsapp btn-sm" style="width: 100%;">
-        WhatsApp Gastronomia & Coffee Break
+      <a href="https://wa.me/5551991314007?text=Ol%C3%A1!%20Gostaria%20de%20uma%20proposta%20com%20a%20Fratello%20Gastronomia." target="_blank" class="btn btn-whatsapp btn-sm" style="width: 100%;">
+        WhatsApp Fratello Gastronomia
       </a>
-      <a href="https://wa.me/5551999990002?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20eventos%20na%20Casa%20Fratello." target="_blank" class="btn btn-primary btn-sm" style="width: 100%;">
+      <a href="https://wa.me/5551991658385?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20eventos%20na%20Casa%20Fratello." target="_blank" class="btn btn-primary btn-sm" style="width: 100%;">
         WhatsApp Casa Fratello (Espaço + Buffet)
       </a>
     </div>
@@ -135,26 +146,20 @@
     <div class="hero-background-effects"></div>
     <div class="container hero-wrapper">
       <div class="hero-content">
-        <!-- Badge Superior -->
-        <div class="section-badge">
-          <span>✨</span> Gastronomia de Autor • Casa Fratello em Cachoeirinha • Coffee Break
-        </div>
-
         <!-- Seletor de Foco do Hero -->
         <div class="hero-pillar-tabs" id="heroPillarTabs">
-          <button class="pillar-tab-btn active" data-target="combo">Casa Fratello (Espaço + Buffet)</button>
-          <button class="pillar-tab-btn" data-target="gastro">Gastronomia Externa</button>
-          <button class="pillar-tab-btn" data-target="coffeebreak">Coffee Break Corporativo</button>
+          <button class="pillar-tab-btn active" data-target="gastro">Fratello Gastronomia</button>
+          <button class="pillar-tab-btn" data-target="combo">Casa Fratello</button>
         </div>
 
         <!-- Título Dinâmico -->
         <h1 class="hero-title" id="heroTitle">
-          Celebrações que encantam o olhar e <span class="title-accent">eternizam no paladar.</span>
+          A Alta Gastronomia de Eventos <span class="title-accent">Onde Você Estiver.</span>
         </h1>
 
         <!-- Subtítulo -->
         <p class="hero-description" id="heroDesc">
-          A união perfeita entre a alta gastronomia da Fratello e a estrutura sofisticada da <strong>Casa Fratello</strong> em Cachoeirinha. Atendemos eventos completos com gastronomia própria inclusa no nosso espaço, levamos nosso buffet exclusivo até o local da sua preferência ou servimos o melhor Coffee Break corporativo para sua empresa.
+          <strong>Fratello Gastronomia:</strong> levamos nosso catering ao local da sua preferência, com gastronomia e bebidas personalizadas para eventos sociais e corporativos, feiras, congressos, formaturas, aniversários, casamentos e ativações de marca.
         </p>
 
         <!-- Chamadas de Ação -->
@@ -173,25 +178,6 @@
           </button>
         </div>
 
-        <!-- Régua de Métricas & Credenciais -->
-        <div class="hero-metrics">
-          <div class="metric-item">
-            <div class="metric-number">+500</div>
-            <div class="metric-label">Momentos Celebrados</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-number">250</div>
-            <div class="metric-label">Capacidade de Convidados</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-number">100%</div>
-            <div class="metric-label">Cardápios Personalizados</div>
-          </div>
-          <div class="metric-item">
-            <div class="metric-number">RS</div>
-            <div class="metric-label">Localização Nobre em Cachoeirinha</div>
-          </div>
-        </div>
 
       </div>
     </div>
@@ -210,111 +196,111 @@
         </p>
       </div>
 
-      <div class="dual-channels-grid">
-        <!-- Card 1: Fratello Gastronomia & Coffee Break -->
-        <div class="channel-card">
-          <div class="channel-badge">Buffet & Coffee Break Especializado</div>
+      <div class="dual-channels-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; align-items: stretch;">
+        <!-- Card 1: Fratello Gastronomia -->
+        <div class="channel-card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="channel-badge">GASTRONOMIA PARA EVENTOS SOCIAIS E CORPORATIVOS</div>
           <h3 class="channel-title">Fratello Gastronomia</h3>
           <p class="channel-description">
-            Criações culinárias que aliam técnicas da alta gastronomia à memória afetiva. Elaboramos buffets completos para celebrações em locais externos e fornecemos serviços corporativos de <strong>Coffee Break & Brunch</strong> para empresas em todo o RS.
+            Levamos a experiência da Fratello ao local escolhido por você, com soluções gastronômicas personalizadas para eventos sociais e corporativos, feiras, congressos, formaturas, aniversários, casamentos e ativações de marca. Unimos gastronomia, apresentação e cuidado em cada detalhe para criar uma experiência alinhada ao perfil de cada evento.
           </p>
 
-          <ul class="channel-features">
+          <ul class="channel-features" style="flex-grow: 1; margin-bottom: 24px;">
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Menus volantes, finger food contemporâneo e grazing tables</span>
+              <span>Welcome Coffee, Coffee Break, Brunch e mesas de antepastos</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Jantares empratados e estações ao vivo de risotos & massas</span>
+              <span>Coquetéis, Finger Food, menus volantes e estações gastronômicas</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Coffee Break corporativo com cafés especiais, viennoiserie e quiches</span>
+              <span>Buffets e jantares empratados</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Degustação prévia para anfitriões e equipe treinada de garçons</span>
+              <span>Curadoria personalizada, degustação prévia, equipe treinada e operação completa</span>
             </li>
           </ul>
 
           <!-- Box Instagram Gastronomia -->
-          <div class="channel-social-box">
+          <div class="channel-social-box" style="margin-top: auto; margin-bottom: 24px; min-height: 84px;">
             <div class="social-profile-info">
               <div class="social-avatar">
-                <div class="social-avatar-inner">🍷</div>
+                <img src="assets/img/instagram-gastronomia.jpg" alt="@fratello.gastronomia" class="social-avatar-img">
               </div>
               <div>
-                <div class="social-handle">@fratellogastronomia</div>
-                <div class="social-hint">Pratos autorais, coffee breaks e bastidores</div>
+                <div class="social-handle">@fratello.gastronomia</div>
+                <div class="social-hint">Eventos, gastronomia e bastidores da Fratello</div>
               </div>
             </div>
-            <a href="https://instagram.com/fratellogastronomia" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm">
+            <a href="https://instagram.com/fratello.gastronomia" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm" style="white-space: nowrap; flex-shrink: 0;">
               Ver Instagram
             </a>
           </div>
 
           <!-- Ação WhatsApp Gastronomia -->
           <div class="channel-actions">
-            <a href="https://wa.me/5551999990001?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20proposta%20de%20buffet%20ou%20coffee%20break%20com%20a%20Fratello%20Gastronomia." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <a href="https://wa.me/5551991314007?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20proposta%20com%20a%20Fratello%20Gastronomia." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.954 3.011.954l.004-.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.769-5.766zm9.969 5.766c0 5.421-4.407 9.828-9.828 9.828-1.745 0-3.376-.457-4.793-1.253l-5.379 1.409 1.433-5.244c-.878-1.468-1.383-3.185-1.383-5.018 0-5.421 4.407-9.828 9.828-9.828 5.421 0 9.828 4.407 9.828 9.828z"/>
               </svg>
-              <span>WhatsApp Gastronomia & Coffee Break</span>
+              <span>Whatsapp Fratello Gastronomia</span>
             </a>
           </div>
         </div>
 
         <!-- Card 2: Casa Fratello -->
-        <div class="channel-card">
-          <div class="channel-badge" style="background: var(--dourado-glow); color: var(--dourado); border: 1px solid var(--borda-dourada);">Espaço com Gastronomia Própria Inclusa</div>
+        <div class="channel-card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="channel-badge" style="background: var(--dourado-glow); color: var(--dourado); border: 1px solid var(--borda-dourada);">EVENTOS COMPLETOS EM CACHOEIRINHA</div>
           <h3 class="channel-title">Casa Fratello</h3>
           <p class="channel-description">
-            O cenário perfeito em Cachoeirinha com serviço gastronômico exclusivo incluso. Não trabalhamos com locação isolada sem buffet: oferecemos a experiência completa com espaço requintado, mobiliário nobre e gastronomia impecável no mesmo lugar.
+            Mais do que um espaço, a Casa Fratello oferece uma experiência completa para casamentos, aniversários, 15 anos, formaturas e eventos corporativos. Reunimos ambiente, gastronomia própria, bebidas, atendimento e estrutura em um único lugar, para que você aproveite cada momento com tranquilidade.
           </p>
 
-          <ul class="channel-features">
+          <ul class="channel-features" style="flex-grow: 1; margin-bottom: 24px;">
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Salão nobre com ar-condicionado central de alta performance</span>
+              <span>Ambiente climatizado, acessível e versátil para até 150 convidados</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Mobiliário completo incluso (mesas, cadeiras nobres e lounges)</span>
+              <span>Gastronomia própria, bebidas, recepcionista e equipe completa de atendimento</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Pista de dança integrada com estrutura de iluminação cênica</span>
+              <span>Mobiliário, louças, rouparia e decoração conforme o pacote escolhido</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Suíte privativa para noivas e debutantes com conforto total</span>
+              <span>DJ, iluminação, pista de dança, lounge e espaço reservado para o anfitrião</span>
             </li>
           </ul>
 
           <!-- Box Instagram Casa Fratello -->
-          <div class="channel-social-box">
+          <div class="channel-social-box" style="margin-top: auto; margin-bottom: 24px; min-height: 84px;">
             <div class="social-profile-info">
               <div class="social-avatar">
-                <div class="social-avatar-inner" style="color: var(--dourado);">🏛️</div>
+                <img src="assets/img/instagram-eventos.jpg" alt="@fratello.eventos" class="social-avatar-img">
               </div>
               <div>
-                <div class="social-handle">@casafratello</div>
-                <div class="social-hint">Cenários, decorações e eventos no salão</div>
+                <div class="social-handle">@fratello.eventos</div>
+                <div class="social-hint">Eventos, ambientes e bastidores da Casa Fratello</div>
               </div>
             </div>
-            <a href="https://instagram.com/casafratello" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm">
+            <a href="https://instagram.com/fratello.eventos" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm" style="white-space: nowrap; flex-shrink: 0;">
               Ver Instagram
             </a>
           </div>
 
           <!-- Ação WhatsApp Casa Fratello -->
           <div class="channel-actions">
-            <a href="https://wa.me/5551999990002?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20e%20consultar%20disponibilidade%20para%20evento%20completo%20na%20Casa%20Fratello." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, #1f2530 0%, #12151b 100%); border: 1px solid var(--borda);">
+            <a href="https://wa.me/5551991658385?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20e%20consultar%20disponibilidade%20para%20evento%20completo%20na%20Casa%20Fratello." target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background: linear-gradient(135deg, #1f2530 0%, #12151b 100%); border: 1px solid var(--borda);">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.954 3.011.954l.004-.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.769-5.766zm9.969 5.766c0 5.421-4.407 9.828-9.828 9.828-1.745 0-3.376-.457-4.793-1.253l-5.379 1.409 1.433-5.244c-.878-1.468-1.383-3.185-1.383-5.018 0-5.421 4.407-9.828 9.828-9.828 5.421 0 9.828 4.407 9.828 9.828z"/>
               </svg>
-              <span>WhatsApp Casa Fratello (Espaço + Buffet)</span>
+              <span>Whatsapp Casa Fratello</span>
             </a>
           </div>
         </div>
@@ -322,66 +308,18 @@
     </div>
   </section>
 
-  <!-- ========================================================================
-       Seção Exclusiva: Coffee Break Corporativo & Brunches
-       ======================================================================== -->
-  <section class="section" id="coffeebreak">
-    <div class="container">
-      <div style="text-align: center;">
-        <div class="section-badge">Soluções Corporativas</div>
-        <h2 class="section-title">Coffee Break Corporativo & <span class="highlight">Brunches de Alto Padrão</span></h2>
-        <p class="section-subtitle">
-          Eleve o nível de convenções, treinamentos, reuniões executivas e palestras com uma pausa gastronômica impecável e pontual, na sua empresa ou na Casa Fratello.
-        </p>
-      </div>
 
-      <div class="venue-highlights-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
-        <div class="venue-feature-card">
-          <div class="venue-feature-icon">☕</div>
-          <h3 class="venue-feature-title" style="font-size: 1.15rem;">Cafeteria & Bebidas</h3>
-          <p class="venue-feature-text">Café especial em grãos moído na hora, seleção de chás finos, sucos integrais naturais da Serra e água aromatizada com frutas e ervas frescas.</p>
-        </div>
-
-        <div class="venue-feature-card">
-          <div class="venue-feature-icon">🥐</div>
-          <h3 class="venue-feature-title" style="font-size: 1.15rem;">Viennoiserie & Pâtisserie</h3>
-          <p class="venue-feature-text">Croissants franceses folhados amanteigados, mini carolinas recheadas, bolos artesanais fatiados e mini brownies com flor de sal.</p>
-        </div>
-
-        <div class="venue-feature-card">
-          <div class="venue-feature-icon">🥧</div>
-          <h3 class="venue-feature-title" style="font-size: 1.15rem;">Salgados Finos Assados</h3>
-          <p class="venue-feature-text">Mini quiches artesanais (alho-poró, Lorraine e quatro queijos), pães de queijo tradicionais quentinhos e mini empadas nobres.</p>
-        </div>
-
-        <div class="venue-feature-card">
-          <div class="venue-feature-icon">🍇</div>
-          <h3 class="venue-feature-title" style="font-size: 1.15rem;">Frutas & Bem-Estar</h3>
-          <p class="venue-feature-text">Lâminas de frutas frescas da estação selecionadas, opções funcionais sem glúten/lactose sob demanda e apresentação requintada.</p>
-        </div>
-      </div>
-
-      <div style="margin-top: 36px; text-align: center;">
-        <a href="https://wa.me/5551999990001?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Coffee%20Break%20Corporativo%20com%20a%20Fratello." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
-          <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.954 3.011.954l.004-.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.769-5.766zm9.969 5.766c0 5.421-4.407 9.828-9.828 9.828-1.745 0-3.376-.457-4.793-1.253l-5.379 1.409 1.433-5.244c-.878-1.468-1.383-3.185-1.383-5.018 0-5.421 4.407-9.828 9.828-9.828 5.421 0 9.828 4.407 9.828 9.828z"/>
-          </svg>
-          <span>Solicitar Proposta de Coffee Break Corporativo</span>
-        </a>
-      </div>
-    </div>
-  </section>
 
   <!-- ========================================================================
        Simulador Interativo: Monte seu Evento
        ======================================================================== -->
-  <section class="section bg-alt" id="simulador">
+  <section class="section" id="simulador">
     <div class="container">
       <div style="text-align: center;">
         <div class="section-badge">Planejamento Inteligente</div>
         <h2 class="section-title">Monte o Cenário do <span class="highlight">Seu Grande Dia</span></h2>
         <p class="section-subtitle">
-          Personalize as etapas abaixo para calcular as necessidades do seu evento e receber um orçamento detalhado diretamente pelo WhatsApp correspondente.
+          Personalize as etapas abaixo para nos contar sobre o seu evento. Ao finalizar, as informações serão encaminhadas à equipe responsável, e um de nossos consultores entrará em contato para compreender os detalhes e orientar os próximos passos.
         </p>
       </div>
 
@@ -390,93 +328,72 @@
           <!-- Passos Interativos -->
           <div class="simulator-steps">
             
-            <!-- Passo 1: Necessidade -->
+            <!-- Campos Iniciais: Data Prevista & Local -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px;">
+              <div class="sim-field-group">
+                <label class="step-label" for="simEventDate" style="margin-bottom: 8px; display: block;">Data Prevista do Evento</label>
+                <div class="sim-input-wrapper">
+                  <input type="date" id="simEventDate" class="sim-input" onchange="updateSimDate(this.value)">
+                </div>
+              </div>
+
+              <div class="sim-field-group" id="venueInputGroup" style="display: none;">
+                <label class="step-label" for="simVenueInput" style="margin-bottom: 8px; display: block;">Local Previsto do Evento</label>
+                <div class="sim-input-wrapper">
+                  <input type="text" id="simVenueInput" class="sim-input" placeholder="Ex: Sítio, condomínio, empresa ou cidade" oninput="updateSimVenue(this.value)">
+                </div>
+              </div>
+            </div>
+
+            <!-- Passo 1: O que você precisa? -->
             <div>
               <div class="step-label">Passo 1 • O que você precisa?</div>
               <div class="step-options-grid">
-                <button class="step-option-btn active" data-step="scope" data-val="combo" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">✨</span>
-                  <span>Combo Casa Fratello (Espaço + Buffet)</span>
+                <button class="step-option-btn active" data-step="scope" data-val="cf" onclick="selectSimScope('cf', this)">
+                  <span class="step-option-icon">🏛️</span>
+                  <span>Casa Fratello (Evento completo)</span>
                 </button>
-                <button class="step-option-btn" data-step="scope" data-val="gastro" onclick="selectSimOption(this)">
+                <button class="step-option-btn" data-step="scope" data-val="gastro" onclick="selectSimScope('gastro', this)">
                   <span class="step-option-icon">🍷</span>
-                  <span>Gastronomia Externa (meu local)</span>
+                  <span>Fratello Gastronomia (No local do seu evento)</span>
                 </button>
-                <button class="step-option-btn" data-step="scope" data-val="coffeebreak" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">☕</span>
-                  <span>Coffee Break Corporativo</span>
-                </button>
-              </div>
-            </div>
-
-            <!-- Passo 2: Ocasião -->
-            <div>
-              <div class="step-label">Passo 2 • Tipo de Celebração</div>
-              <div class="step-options-grid">
-                <button class="step-option-btn active" data-step="event" data-val="Casamento" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">💍</span>
-                  <span>Casamento</span>
-                </button>
-                <button class="step-option-btn" data-step="event" data-val="Festa de 15 Anos" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">👑</span>
-                  <span>15 Anos</span>
-                </button>
-                <button class="step-option-btn" data-step="event" data-val="Formatura" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">🎓</span>
-                  <span>Formatura</span>
-                </button>
-                <button class="step-option-btn" data-step="event" data-val="Coffee Break / Corporativo" onclick="selectSimOption(this)">
+                <button class="step-option-btn" data-step="scope" data-val="corp" onclick="selectSimScope('corp', this)">
                   <span class="step-option-icon">💼</span>
-                  <span>Corporativo / Coffee Break</span>
-                </button>
-                <button class="step-option-btn" data-step="event" data-val="Aniversário / Bodas" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">🥂</span>
-                  <span>Aniversário / Bodas</span>
+                  <span>Corporativo</span>
                 </button>
               </div>
             </div>
 
-            <!-- Passo 3: Quantidade de Convidados -->
+            <!-- Passo 2: Tipo de Celebração / Evento -->
             <div>
-              <div class="step-label">Passo 3 • Número Estimado de Convidados / Participantes</div>
+              <div class="step-label" id="step2Label">Passo 2 • Tipo de Celebração</div>
+              <div class="step-options-grid" id="step2OptionsGrid">
+                <!-- Inserido dinamicamente via JS conforme o escopo -->
+              </div>
+            </div>
+
+            <!-- Passo 3: Quantidade de Participantes / Convidados -->
+            <div>
+              <div class="step-label" id="step3Label">Passo 3 • Número Estimado de Convidados / Participantes</div>
               <div class="guest-slider-box">
                 <div class="guest-slider-header">
                   <span style="font-size: 0.9rem; color: var(--texto-suave);">Selecione a faixa prevista:</span>
-                  <div class="guest-count-display"><span id="guestDisplay">120</span> <span style="font-size: 1rem; font-weight: normal; color: var(--texto-suave);">pessoas</span></div>
+                  <div class="guest-count-display"><span id="guestDisplay">100</span> <span style="font-size: 1rem; font-weight: normal; color: var(--texto-suave);">pessoas</span></div>
                 </div>
-                <input type="range" min="30" max="250" step="5" value="120" class="range-slider" id="guestSlider" oninput="updateGuestCount(this.value)">
-                <div style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--texto-mutado); margin-top: 8px;">
-                  <span>30 (Intimista / Reunião)</span>
-                  <span>100 (Médio Porte)</span>
-                  <span>250 (Capacidade Máxima Casa Fratello)</span>
+                <input type="range" min="30" max="150" step="5" value="100" class="range-slider" id="guestSlider" oninput="updateGuestCount(this.value)">
+                <div id="sliderTicks" style="display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--texto-mutado); margin-top: 8px;">
+                  <span>40 (Intimista)</span>
+                  <span>120 (Sentadas)</span>
+                  <span>150 (Formato Híbrido)</span>
                 </div>
               </div>
             </div>
 
-            <!-- Passo 4: Estilo de Cardápio Desejado -->
+            <!-- Passo 4: Formato Gastronômico -->
             <div>
-              <div class="step-label">Passo 4 • Formato Gastronômico Preferido</div>
-              <div class="step-options-grid">
-                <button class="step-option-btn active" data-step="menu" data-val="Jantar Franco-Americano" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">🍽️</span>
-                  <span>Jantar Franco-Americano</span>
-                </button>
-                <button class="step-option-btn" data-step="menu" data-val="Jantar Empratado Especial" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">🍷</span>
-                  <span>Jantar Empratado Gourmet</span>
-                </button>
-                <button class="step-option-btn" data-step="menu" data-val="Ilhas Gastronômicas & Finger Food" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">🧀</span>
-                  <span>Ilhas Vivas & Finger Food</span>
-                </button>
-                <button class="step-option-btn" data-step="menu" data-val="Coffee Break Premium & Viennoiserie" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">☕</span>
-                  <span>Coffee Break & Pâtisserie</span>
-                </button>
-                <button class="step-option-btn" data-step="menu" data-val="Coquetel & Bar de Drinks" onclick="selectSimOption(this)">
-                  <span class="step-option-icon">🍸</span>
-                  <span>Coquetel & Drinks</span>
-                </button>
+              <div class="step-label">Passo 4 • Formato Gastronômico</div>
+              <div class="step-options-grid" id="step4OptionsGrid">
+                <!-- Inserido dinamicamente via JS conforme o escopo -->
               </div>
             </div>
 
@@ -486,30 +403,38 @@
           <div class="simulator-summary-card">
             <div class="summary-header">
               <div class="summary-tag">Resumo da sua Configuração</div>
-              <h3 class="summary-title" id="summaryTitle">Combo Fratello Completo</h3>
+              <h3 class="summary-title" id="summaryTitle">Casa Fratello (Evento completo)</h3>
             </div>
 
             <div class="summary-items">
+              <div class="summary-row">
+                <span class="summary-row-label">Modalidade:</span>
+                <span class="summary-row-val" id="summaryScope">Casa Fratello</span>
+              </div>
               <div class="summary-row">
                 <span class="summary-row-label">Tipo de Evento:</span>
                 <span class="summary-row-val" id="summaryEvent">Casamento</span>
               </div>
               <div class="summary-row">
-                <span class="summary-row-label">Convidados Estimados:</span>
-                <span class="summary-row-val" id="summaryGuests">120 pessoas</span>
-              </div>
-              <div class="summary-row">
-                <span class="summary-row-label">Formato do Cardápio:</span>
-                <span class="summary-row-val" id="summaryMenu">Jantar Franco-Americano</span>
+                <span class="summary-row-label">Data Prevista:</span>
+                <span class="summary-row-val" id="summaryDate">A definir</span>
               </div>
               <div class="summary-row">
                 <span class="summary-row-label">Local Previsto:</span>
-                <span class="summary-row-val" id="summaryVenue">Salão Casa Fratello (Cachoeirinha)</span>
+                <span class="summary-row-val" id="summaryVenue">Casa Fratello - Cachoeirinha</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Participantes:</span>
+                <span class="summary-row-val" id="summaryGuests">100 pessoas</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Formato Gastronômico:</span>
+                <span class="summary-row-val" id="summaryMenu">Buffet</span>
               </div>
             </div>
 
             <div class="summary-recommended-box" id="summaryBenefits">
-              <strong>Vantagens Inclusas:</strong> Degustação do cardápio para os anfitriões, salão climatizado com mobiliário nobre incluso, equipe completa de garçons e apoio à festa.
+              Experiência Casa Fratello: espaço climatizado, gastronomia própria, bebidas, mobiliário, equipe de atendimento, DJ, iluminação, pista de dança, lounge e espaço reservado para o anfitrião. A composição final dos serviços será definida conforme o formato e o pacote escolhido.
             </div>
 
             <a href="#" id="simWhatsAppBtn" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" style="width: 100%;">
@@ -534,92 +459,166 @@
     <div class="container">
       <div style="text-align: center;">
         <div class="section-badge">Portfólio Visual</div>
-        <h2 class="section-title">Galeria de Experiências & <span class="highlight">Ambientes</span></h2>
+        <h2 class="section-title">Galeria de <span class="highlight">Experiências</span></h2>
         <p class="section-subtitle">
-          Inspire-se com os pratos criados pelo nosso Chef e com a ambientação sofisticada da Casa Fratello.
+          Conheça um pouco da gastronomia, dos eventos e dos ambientes que traduzem o cuidado e a identidade da Fratello.
         </p>
       </div>
 
-      <!-- Filtros da Galeria -->
+      <!-- Filtros da Galeria (Conforme Especificação Pág. 6) -->
       <div class="gallery-filters">
-        <button class="filter-btn active" data-filter="all" onclick="filterGallery('all', this)">Todos os Momentos</button>
-        <button class="filter-btn" data-filter="gastronomia" onclick="filterGallery('gastronomia', this)">Alta Gastronomia</button>
-        <button class="filter-btn" data-filter="coffeebreak" onclick="filterGallery('coffeebreak', this)">Coffee Break Corporativo</button>
-        <button class="filter-btn" data-filter="espaco" onclick="filterGallery('espaco', this)">Espaço Casa Fratello</button>
-        <button class="filter-btn" data-filter="cenografia" onclick="filterGallery('cenografia', this)">Mesa Posta & Detalhes</button>
+        <button class="filter-btn active" data-filter="all" onclick="filterGallery('all', this)">Todos</button>
+        <button class="filter-btn" data-filter="coffeebreak" onclick="filterGallery('coffeebreak', this)">Welcome Coffee & Coffee Break</button>
+        <button class="filter-btn" data-filter="brunch" onclick="filterGallery('brunch', this)">Brunch & Mesas Gourmet</button>
+        <button class="filter-btn" data-filter="refeicoes" onclick="filterGallery('refeicoes', this)">Almoços, Jantares & Coquetéis</button>
+        <button class="filter-btn" data-filter="feiras" onclick="filterGallery('feiras', this)">Feiras, Congressos & Stands</button>
+        <button class="filter-btn" data-filter="casafratello" onclick="filterGallery('casafratello', this)">Casa Fratello</button>
       </div>
 
-      <!-- Grid de Fotos Curadas -->
-      <div class="gallery-grid" id="galleryGrid">
-        <!-- Item 1: Gastronomia -->
-        <div class="gallery-card" data-cat="gastronomia" onclick="openLightbox('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80', 'Finger Foods e Ilhas de Antepastos Gourmet', 'Gastronomia')">
-          <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Finger food gourmet para eventos" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill">Gastronomia</span>
-            <h4 class="gallery-item-title">Ilha de Antepastos Gourmet</h4>
-            <p class="gallery-item-desc">Queijos nobres, charcutaria artesanal e pães de fermentação natural.</p>
+      <!-- Carrossel de Fotos em Linha Única -->
+      <div class="gallery-carousel-wrapper">
+        <button class="carousel-nav-btn prev" id="galleryPrevBtn" onclick="slideGallery(-1)" aria-label="Foto anterior">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="gallery-carousel-track" id="galleryTrack">
+          <!-- 1. Welcome Coffee & Coffee Break -->
+          <div class="gallery-card" data-cat="coffeebreak" onclick="openLightbox('https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=1400&q=80', 'Coffee Break Corporativo & Pâtisserie', 'Welcome Coffee & Coffee Break')">
+            <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80" alt="Coffee break corporativo com croissants e cafeteria premium" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Welcome Coffee & Coffee Break</span>
+              <h4 class="gallery-item-title">Coffee Break Corporativo & Pâtisserie</h4>
+              <p class="gallery-item-desc">Croissants folhados, mini quiches assadas, cafeteria premium e frutas selecionadas.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="coffeebreak" onclick="openLightbox('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1400&q=80', 'Estação de Pães & Cafeteria Gourmet', 'Welcome Coffee & Coffee Break')">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Pães artesanais e estação de café" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Welcome Coffee & Coffee Break</span>
+              <h4 class="gallery-item-title">Estação de Pães & Cafeteria Gourmet</h4>
+              <p class="gallery-item-desc">Pães artesanais, folhados quentinhos e cafeteria contínua para pausas e reuniões executivas.</p>
+            </div>
+          </div>
+
+          <!-- 2. Brunch & Mesas Gourmet -->
+          <div class="gallery-card" data-cat="brunch" onclick="openLightbox('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1400&q=80', 'Ilha de Antepastos Gourmet', 'Brunch & Mesas Gourmet')">
+            <img src="https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=800&q=80" alt="Ilha de antepastos e finger foods para celebrações" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Brunch & Mesas Gourmet</span>
+              <h4 class="gallery-item-title">Ilha de Antepastos Gourmet</h4>
+              <p class="gallery-item-desc">Queijos nobres, charcutaria artesanal, frutas frescas e pães de fermentação natural.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="brunch" onclick="openLightbox('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1400&q=80', 'Mesa Gourmet & Brunch Especial', 'Brunch & Mesas Gourmet')">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Mesa de brunch sofisticada com opções doces e salgadas" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Brunch & Mesas Gourmet</span>
+              <h4 class="gallery-item-title">Mesa Gourmet & Brunch Especial</h4>
+              <p class="gallery-item-desc">Apresentação elegante e acolhedora com itens doces e salgados para celebrações diurnas.</p>
+            </div>
+          </div>
+
+          <!-- 3. Almoços, Jantares & Coquetéis -->
+          <div class="gallery-card" data-cat="refeicoes" onclick="openLightbox('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80', 'Jantar Empratado Autoral', 'Almoços, Jantares & Coquetéis')">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Prato principal refinado empratado com redução de vinho" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Almoços & Jantares</span>
+              <h4 class="gallery-item-title">Jantar Empratado Autoral</h4>
+              <p class="gallery-item-desc">Carnes nobres em redução de vinho tinto e purê trufado com assinatura do Chef.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="refeicoes" onclick="openLightbox('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80', 'Coquetelaria Fina & Bar de Drinks', 'Almoços, Jantares & Coquetéis')">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Bar de drinks clássicos e autorais com bartenders" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Coquetéis</span>
+              <h4 class="gallery-item-title">Coquetelaria Fina & Bar de Drinks</h4>
+              <p class="gallery-item-desc">Drinks clássicos e autorais preparados ao vivo por equipe especializada de bartenders.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="refeicoes" onclick="openLightbox('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1400&q=80', 'Serviço Volante & Finger Foods', 'Almoços, Jantares & Coquetéis')">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Serviço de canapés volantes e finger foods" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Coquetéis & Finger Food</span>
+              <h4 class="gallery-item-title">Serviço Volante & Finger Foods</h4>
+              <p class="gallery-item-desc">Canapés sofisticados e empratamentos volantes com alto padrão estético para recepções dinâmicas.</p>
+            </div>
+          </div>
+
+          <!-- 4. Feiras, Congressos & Stands -->
+          <div class="gallery-card" data-cat="feiras" onclick="openLightbox('https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1400&q=80', 'Catering para Stands & Feiras', 'Feiras, Congressos & Stands')">
+            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80" alt="Catering corporativo para feiras de negócios e exposições" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Feiras, Congressos & Stands</span>
+              <h4 class="gallery-item-title">Catering para Stands & Feiras</h4>
+              <p class="gallery-item-desc">Soluções completas de A&B e atendimento VIP com pontualidade para feiras e exposições.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="feiras" onclick="openLightbox('https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1400&q=80', 'Estações de Café para Congressos', 'Feiras, Congressos & Stands')">
+            <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80" alt="Estação de cafeteria e atendimento para auditórios e congressos" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--terracota);">Feiras, Congressos & Stands</span>
+              <h4 class="gallery-item-title">Estações de Café para Congressos</h4>
+              <p class="gallery-item-desc">Operação contínua de café gourmet e snacks funcionais para conferências e seminários.</p>
+            </div>
+          </div>
+
+          <!-- 5. Casa Fratello (Salão, Ambientações, Casamentos, 15 Anos, Pista, Lounge, Mesa Posta) -->
+          <div class="gallery-card" data-cat="casafratello" onclick="openLightbox('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80', 'Salão Nobre Climatizado Casa Fratello', 'Casa Fratello')">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Salão de festas Casa Fratello com iluminação e arquitetura moderna" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--dourado);">Casa Fratello</span>
+              <h4 class="gallery-item-title">Salão Nobre Climatizado</h4>
+              <p class="gallery-item-desc">Estrutura acolhedora em Cachoeirinha com mobiliário sofisticado incluso e acústica de ponta.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="casafratello" onclick="openLightbox('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80', 'Mesa Posta Imperial & Cenografia', 'Casa Fratello')">
+            <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Mesa posta decorada com cristais e arranjos florais" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--dourado);">Casa Fratello</span>
+              <h4 class="gallery-item-title">Mesa Posta Imperial & Cenografia</h4>
+              <p class="gallery-item-desc">Harmonia entre louçaria fina, arranjos florais, muro inglês e iluminação à luz de velas.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="casafratello" onclick="openLightbox('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1400&q=80', 'Pista de Dança & Iluminação Cênica', 'Casa Fratello')">
+            <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Pista de dança com efeitos visuais e iluminação profissional" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--dourado);">Casa Fratello</span>
+              <h4 class="gallery-item-title">Pista de Dança & Iluminação Cênica</h4>
+              <p class="gallery-item-desc">Estrutura acústica com DJ, sonorização e PAR LEDs integrados para o ápice da comemoração.</p>
+            </div>
+          </div>
+
+          <div class="gallery-card" data-cat="casafratello" onclick="openLightbox('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1400&q=80', 'Lounge Sofisticado & Convivência', 'Casa Fratello')">
+            <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Lounge moderno com bistrôs e sofás aconchegantes" loading="lazy">
+            <div class="gallery-overlay">
+              <span class="gallery-tag-pill" style="background: var(--dourado);">Casa Fratello</span>
+              <h4 class="gallery-item-title">Lounge Sofisticado & Convivência</h4>
+              <p class="gallery-item-desc">Bistrôs, sofás modernos e tapetes planejados para proporcionar aconchego aos seus convidados.</p>
+            </div>
           </div>
         </div>
 
-        <!-- Item 2: Coffee Break -->
-        <div class="gallery-card" data-cat="coffeebreak" onclick="openLightbox('https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=1400&q=80', 'Coffee Break Corporativo & Pâtisserie', 'Coffee Break')">
-          <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80" alt="Coffee break corporativo com croissants e café" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill" style="background: var(--terracota);">Coffee Break</span>
-            <h4 class="gallery-item-title">Coffee Break Corporativo</h4>
-            <p class="gallery-item-desc">Croissants folhados, mini quiches assadas, cafeteria premium e frutas.</p>
-          </div>
-        </div>
+        <button class="carousel-nav-btn next" id="galleryNextBtn" onclick="slideGallery(1)" aria-label="Próxima foto">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
 
-        <!-- Item 3: Casa Fratello -->
-        <div class="gallery-card" data-cat="espaco" onclick="openLightbox('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1400&q=80', 'Salão Nobre Casa Fratello - Cachoeirinha', 'Casa Fratello')">
-          <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" alt="Salão de eventos Casa Fratello iluminado" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill" style="background: var(--dourado);">Casa Fratello</span>
-            <h4 class="gallery-item-title">Salão Nobre Climatizado</h4>
-            <p class="gallery-item-desc">Arquitetura acolhedora com mobiliário sofisticado incluso e iluminação cênica.</p>
-          </div>
-        </div>
-
-        <!-- Item 4: Gastronomia Empratada -->
-        <div class="gallery-card" data-cat="gastronomia" onclick="openLightbox('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1400&q=80', 'Prato Principal Empratado com Molho Nobre', 'Gastronomia')">
-          <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="Prato empratado gourmet casamento" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill">Gastronomia</span>
-            <h4 class="gallery-item-title">Jantar Empratado Autoral</h4>
-            <p class="gallery-item-desc">Carnes selecionadas em redução de vinho tinto e purê trufado.</p>
-          </div>
-        </div>
-
-        <!-- Item 5: Cenografia / Mesa Posta -->
-        <div class="gallery-card" data-cat="cenografia" onclick="openLightbox('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1400&q=80', 'Mesa Posta Imperial com Velas e Arranjos Florais', 'Cenografia')">
-          <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Mesa posta decorada casamento" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill">Cenografia</span>
-            <h4 class="gallery-item-title">Mesa Posta Imperial</h4>
-            <p class="gallery-item-desc">Harmonia entre cristais, arranjos orgânicos e iluminação à luz de velas.</p>
-          </div>
-        </div>
-
-        <!-- Item 6: Pista de Dança / Casa Fratello -->
-        <div class="gallery-card" data-cat="espaco" onclick="openLightbox('https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=1400&q=80', 'Pista de Dança Integrada com Iluminação Cênica', 'Casa Fratello')">
-          <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" alt="Pista de dança em festa de 15 anos ou casamento" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill" style="background: var(--dourado);">Casa Fratello</span>
-            <h4 class="gallery-item-title">Pista de Dança & Balada</h4>
-            <p class="gallery-item-desc">Isolamento acústico e espaço perfeito para o ápice da sua celebração.</p>
-          </div>
-        </div>
-
-        <!-- Item 7: Coquetelaria / Gastronomia -->
-        <div class="gallery-card" data-cat="gastronomia" onclick="openLightbox('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1400&q=80', 'Bar de Drinks Autorais e Coquetelaria', 'Gastronomia')">
-          <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=800&q=80" alt="Coquetelaria fina e drinks para eventos" loading="lazy">
-          <div class="gallery-overlay">
-            <span class="gallery-tag-pill">Gastronomia</span>
-            <h4 class="gallery-item-title">Coquetelaria Fina</h4>
-            <p class="gallery-item-desc">Drinks clássicos e autorais preparados por bartenders especializados.</p>
-          </div>
-        </div>
+      <div class="carousel-footer-hint">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+        </svg>
+        <span>Arraste para os lados ou use as setas para navegar pelas fotos</span>
       </div>
     </div>
   </section>
@@ -651,27 +650,27 @@
 
       <div class="venue-highlights-grid">
         <div class="venue-feature-card">
-          <div class="venue-feature-icon">❄️</div>
-          <h3 class="venue-feature-title">Climatização Integral</h3>
-          <p class="venue-feature-text">Sistema de ar-condicionado de alta capacidade em todo o salão, garantindo temperatura agradável em qualquer época do ano.</p>
-        </div>
-
-        <div class="venue-feature-card">
           <div class="venue-feature-icon">🪑</div>
-          <h3 class="venue-feature-title">Mobiliário Incluso</h3>
-          <p class="venue-feature-text">Mesas nobres, cadeiras confortáveis, bistrôs para recepção e lounges completos, reduzindo seus custos com locação extra.</p>
+          <h3 class="venue-feature-title">Ambiente e Mobiliário Inclusos</h3>
+          <p class="venue-feature-text">Salão totalmente cortinado, com mesas, cadeiras, bistrôs, mobiliário moderno, muro inglês e lounge para proporcionar conforto e compor diferentes formatos de evento. Reduzindo seus custos com locação extra.</p>
         </div>
 
         <div class="venue-feature-card">
           <div class="venue-feature-icon">👑</div>
-          <h3 class="venue-feature-title">Suíte Privativa (Camarim)</h3>
-          <p class="venue-feature-text">Espaço reservado exclusivo para noivas, debutantes ou palestrantes relaxarem, retocarem a maquiagem e receberem apoio.</p>
+          <h3 class="venue-feature-title">Sala Reservada para o Anfitrião</h3>
+          <p class="venue-feature-text">Um ambiente exclusivo para noivas, debutantes, formandos, aniversariantes ou palestrantes se prepararem, realizarem os últimos retoques e terem mais privacidade durante o evento.</p>
         </div>
 
         <div class="venue-feature-card">
           <div class="venue-feature-icon">🎶</div>
-          <h3 class="venue-feature-title">Acústica & Pista Integrada</h3>
-          <p class="venue-feature-text">Espaço de dança estruturado para DJ e bandas sem atrapalhar a conversa nas mesas dos familiares e convidados.</p>
+          <h3 class="venue-feature-title">DJ, Som e Iluminação Profissional</h3>
+          <p class="venue-feature-text">DJ, sonorização, iluminação profissional de pista e PAR LEDs integrados a uma estrutura com tratamento acústico, criando a atmosfera ideal para a celebração com conforto para todos os convidados.</p>
+        </div>
+
+        <div class="venue-feature-card">
+          <div class="venue-feature-icon">❄️</div>
+          <h3 class="venue-feature-title">Climatização Integral</h3>
+          <p class="venue-feature-text">Sistema de ar-condicionado de alta capacidade em todo o salão, garantindo temperatura agradável em qualquer época do ano.</p>
         </div>
 
         <div class="venue-feature-card">
@@ -681,9 +680,81 @@
         </div>
 
         <div class="venue-feature-card">
-          <div class="venue-feature-icon">📍</div>
-          <h3 class="venue-feature-title">Fácil Acesso em Cachoeirinha</h3>
-          <p class="venue-feature-text">Localização estratégica com vias amplas, proximidade de Porto Alegre e Gravataí, e comodidade no embarque e desembarque.</p>
+          <div class="venue-feature-icon">✨</div>
+          <h3 class="venue-feature-title">Personalização e Serviços Especiais</h3>
+          <p class="venue-feature-text">Cerimonialista, identidade visual, convites, papelaria personalizada, sinalização e outros serviços pensados para criar uma celebração única, coerente e alinhada ao estilo de cada anfitrião.</p>
+        </div>
+
+        <!-- Destaque: Localização Estratégica & Rota Google Maps -->
+        <div class="venue-feature-card-wide">
+          <div class="venue-location-info">
+            <div style="display: flex; align-items: center; gap: 14px;">
+              <div class="venue-feature-icon" style="margin-bottom: 0;">📍</div>
+              <div>
+                <div class="section-badge" style="margin-bottom: 4px; font-size: 0.72rem;">Localização & Rota</div>
+                <h3 class="venue-feature-title" style="margin-bottom: 0;">Localização Estratégica e Fácil Acesso</h3>
+              </div>
+            </div>
+            
+            <p class="venue-feature-text" style="font-size: 1rem; color: var(--texto);">
+              Em Cachoeirinha, próxima às principais vias de acesso e à Freeway, com deslocamento facilitado para convidados de Porto Alegre, Gravataí, Canoas e demais cidades da região metropolitana.
+            </p>
+
+            <div class="venue-location-pills">
+              <span class="venue-location-pill">
+                <span>🚗</span> Acesso rápido pela Freeway (BR-290)
+              </span>
+              <span class="venue-location-pill">
+                <span>🏙️</span> Minutos de Porto Alegre, Gravataí e Canoas
+              </span>
+              <span class="venue-location-pill">
+                <span>🅿️</span> Embarque e desembarque facilitado
+              </span>
+            </div>
+
+            <div class="venue-location-actions">
+              <a 
+                href="https://www.google.com/maps/dir/?api=1&destination=Casa+Fratello,+Cachoeirinha+-+RS" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="btn-route-maps" 
+                onclick="openGoogleMapsRoute(event)"
+                title="Traçar rota no Google Maps com sua localização atual como origem"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Traçar Rota no Google Maps</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+              <span style="font-size: 0.8rem; color: var(--texto-mutado);">
+                Origem: Sua localização atual • Destino: Casa Fratello
+              </span>
+            </div>
+          </div>
+
+          <div class="venue-map-column">
+            <div class="venue-map-container" onclick="openGoogleMapsRoute(event)" style="cursor: pointer;" title="Clique para abrir sua rota no Google Maps">
+              <iframe 
+                src="https://maps.google.com/maps?q=Casa+Fratello,+Cachoeirinha+-+RS&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade"
+                title="Localização Casa Fratello em Cachoeirinha"
+              ></iframe>
+              <div class="venue-map-badge">
+                <span class="venue-map-badge-dot"></span>
+                <span>Casa Fratello • Cachoeirinha - RS</span>
+              </div>
+              <div class="venue-map-overlay-hint">
+                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                <span>Clique para traçar rota</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -693,7 +764,7 @@
           <h3 style="font-size: 1.6rem; color: var(--texto); margin-bottom: 6px;">Quer conhecer a Casa Fratello pessoalmente?</h3>
           <p style="color: var(--texto-suave); font-size: 0.95rem;">Agende uma visita guiada para visualizar a montagem, iluminação e possibilidades do seu evento.</p>
         </div>
-        <a href="https://wa.me/5551999990002?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20para%20conhecer%20a%20Casa%20Fratello%20em%20Cachoeirinha." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+        <a href="https://wa.me/5551991658385?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20para%20conhecer%20a%20Casa%20Fratello%20em%20Cachoeirinha." target="_blank" rel="noopener noreferrer" class="btn btn-primary">
           <span>Agendar Visita ao Salão</span>
           <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
@@ -709,10 +780,10 @@
   <section class="section bg-alt" id="depoimentos">
     <div class="container">
       <div style="text-align: center;">
-        <div class="section-badge">Depoimentos & Carinho</div>
-        <h2 class="section-title">A Confiança de Quem Viveu o <span class="highlight">Sonho Real</span></h2>
+        <div class="section-badge">Depoimentos</div>
+        <h2 class="section-title">Experiências que Contam a <span class="highlight">Nossa História</span></h2>
         <p class="section-subtitle">
-          Veja a experiência de casais, famílias e empresas que escolheram a Fratello para assinar seus momentos mais marcantes.
+          Conheça a experiência de clientes, empresas e parceiros que confiaram à Fratello a realização de seus eventos, dentro ou fora da Casa Fratello.
         </p>
       </div>
 
@@ -830,7 +901,7 @@
             <div class="faq-arrow">▼</div>
           </button>
           <div class="faq-answer">
-            <p>A Casa Fratello acomoda confortavelmente até 250 convidados no formato banquete sentado com pista de dança, ou até 300 pessoas no formato coquetel / lounge. O espaço também é adaptável para eventos intimistas (mini-weddings e aniversários) a partir de 30 a 50 pessoas.</p>
+            <p>A Casa Fratello acomoda de forma confortável até 120 pessoas sentadas e 150 no formato híbrido, além de atender eventos intimistas a partir de 40 pessoas.</p>
           </div>
         </div>
 
@@ -841,7 +912,7 @@
             <div class="faq-arrow">▼</div>
           </button>
           <div class="faq-answer">
-            <p>Sim! Ao realizar seu evento na Casa Fratello, você já conta com mesas redondas e imperiais, cadeiras nobres para todos os convidados, bistrôs para a área de recepção e sofás de lounge sem custos extras de locação.</p>
+            <p>Sim. A Casa Fratello dispõe de mesas, cadeiras, móveis, tapetes e lounge para compor diferentes formatos de evento. A distribuição e a quantidade do mobiliário são definidas conforme o número de convidados, a proposta de ambientação e o pacote contratado.</p>
           </div>
         </div>
 
@@ -875,25 +946,25 @@
             Dedicados a transformar celebrações em memórias inesquecíveis através da alta gastronomia e da hospitalidade impecável em Cachoeirinha - RS.
           </p>
           <div style="margin-top: 18px; display: flex; gap: 12px;">
-            <a href="https://instagram.com/fratellogastronomia" target="_blank" rel="noopener noreferrer" style="color: var(--terracota); font-weight: 600; font-size: 0.85rem;">
-              @fratellogastronomia
+            <a href="https://instagram.com/fratello.gastronomia" target="_blank" rel="noopener noreferrer" style="color: var(--terracota); font-weight: 600; font-size: 0.85rem;">
+              @fratello.gastronomia
             </a>
             <span style="color: var(--texto-mutado);">•</span>
-            <a href="https://instagram.com/casafratello" target="_blank" rel="noopener noreferrer" style="color: var(--dourado); font-weight: 600; font-size: 0.85rem;">
-              @casafratello
+            <a href="https://instagram.com/fratello.eventos" target="_blank" rel="noopener noreferrer" style="color: var(--dourado); font-weight: 600; font-size: 0.85rem;">
+              @fratello.eventos
             </a>
           </div>
         </div>
 
-        <!-- Coluna Gastronomia & Coffee Break -->
+        <!-- Coluna Gastronomia -->
         <div class="footer-col">
           <h4>Fratello Gastronomia</h4>
           <ul class="footer-links">
-            <li><a href="#nichos">Menus de Casamento</a></li>
-            <li><a href="#coffeebreak">Coffee Break Corporativo</a></li>
-            <li><a href="#nichos">Finger Foods & Grazing</a></li>
-            <li><a href="#nichos">Jantares Empratados</a></li>
-            <li><a href="https://wa.me/5551999990001?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia%20ou%20Coffee%20Break." target="_blank">Falar com Buffet & Coffee (WhatsApp)</a></li>
+            <li><a href="#nichos">Welcome Coffee, Brunch & Antepastos</a></li>
+            <li><a href="#nichos">Coquetéis & Finger Food</a></li>
+            <li><a href="#nichos">Buffets & Jantares Empratados</a></li>
+            <li><a href="#nichos">Curadoria & Degustação Prévia</a></li>
+            <li><a href="https://wa.me/5551991314007?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia." target="_blank">Falar com Fratello Gastronomia (WhatsApp)</a></li>
           </ul>
         </div>
 
@@ -904,7 +975,7 @@
             <li><a href="#estrutura">Salão Nobre & Conforto</a></li>
             <li><a href="#galeria">Fotos dos Ambientes</a></li>
             <li><a href="#estrutura">Mobiliário Incluso & Pista</a></li>
-            <li><a href="https://wa.me/5551999990002?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20na%20Casa%20Fratello." target="_blank">Agendar Visita ao Salão</a></li>
+            <li><a href="https://wa.me/5551991658385?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20na%20Casa%20Fratello." target="_blank">Agendar Visita ao Salão</a></li>
             <li><a href="#faq">Dúvidas Frequentes</a></li>
           </ul>
         </div>
@@ -924,7 +995,7 @@
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
               </svg>
-              <span><strong>Gastronomia:</strong> (51) 99999-0001<br><strong>Casa Fratello:</strong> (51) 99999-0002</span>
+              <span><strong>Gastronomia:</strong> (51) 99131-4007<br><strong>Casa Fratello:</strong> (51) 99165-8385</span>
             </div>
             <div class="footer-contact-item">
               <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -960,15 +1031,19 @@
 
     <div class="floating-whatsapp-menu" id="floatingMenu">
       <div class="floating-menu-header">Fale com a equipe Fratello:</div>
-      <a href="https://wa.me/5551999990001?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Fratello%20Gastronomia%20(buffet%20para%20eventos)." target="_blank" rel="noopener noreferrer" class="floating-menu-item">
-        <div class="floating-menu-icon">🍷</div>
+      <a href="https://wa.me/5551991314007?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20Fratello%20Gastronomia%20(buffet%20para%20eventos)." target="_blank" rel="noopener noreferrer" class="floating-menu-item">
+        <div class="floating-menu-icon">
+          <img src="assets/img/instagram-gastronomia.jpg" alt="@fratello.gastronomia" class="floating-menu-img">
+        </div>
         <div class="floating-menu-text">
           <h5>Fratello Gastronomia</h5>
           <p>Cardápios, buffet & catering externo</p>
         </div>
       </a>
-      <a href="https://wa.me/5551999990002?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20para%20a%20Casa%20Fratello%20em%20Cachoeirinha." target="_blank" rel="noopener noreferrer" class="floating-menu-item">
-        <div class="floating-menu-icon" style="background: var(--terracota);">🏛️</div>
+      <a href="https://wa.me/5551991658385?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20para%20a%20Casa%20Fratello%20em%20Cachoeirinha." target="_blank" rel="noopener noreferrer" class="floating-menu-item">
+        <div class="floating-menu-icon">
+          <img src="assets/img/instagram-eventos.jpg" alt="@fratello.eventos" class="floating-menu-img">
+        </div>
         <div class="floating-menu-text">
           <h5>Casa Fratello (Salão)</h5>
           <p>Aluguel do espaço, visitas e datas</p>
@@ -983,20 +1058,57 @@
   <script>
     // --- Configuração dos Contatos Oficiais ---
     const CONTACTS = {
-      gastroPhone: '5551999990001',
-      gastroDisplay: '(51) 99999-0001',
-      gastroInsta: 'fratellogastronomia',
-      espacoPhone: '5551999990002',
-      espacoDisplay: '(51) 99999-0002',
-      espacoInsta: 'casafratello'
+      gastroPhone: '5551991314007',
+      gastroDisplay: '(51) 99131-4007',
+      gastroInsta: 'fratello.gastronomia',
+      espacoPhone: '5551991658385',
+      espacoDisplay: '(51) 99165-8385',
+      espacoInsta: 'fratello.eventos'
     };
+
+    // --- Opções Dinâmicas do Simulador ---
+    const SOCIAL_EVENTS = [
+      { val: 'Casamento', icon: '💍', label: 'Casamento' },
+      { val: '15 Anos', icon: '👑', label: '15 Anos' },
+      { val: 'Formatura', icon: '🎓', label: 'Formatura' },
+      { val: 'Aniversário', icon: '🎂', label: 'Aniversário' },
+      { val: 'Bodas', icon: '🥂', label: 'Bodas' }
+    ];
+
+    const CORP_EVENTS = [
+      { val: 'Reunião ou Treinamento', icon: '📊', label: 'Reunião ou Treinamento' },
+      { val: 'Palestra ou Seminário', icon: '🎙️', label: 'Palestra ou Seminário' },
+      { val: 'Congresso ou Convenção', icon: '🏷️', label: 'Congresso ou Convenção' },
+      { val: 'Feira ou Stand', icon: '🎪', label: 'Feira ou Stand' },
+      { val: 'Lançamento ou Ativação de Marca', icon: '📢', label: 'Lançamento ou Ativação de Marca' },
+      { val: 'Confraternização Corporativa', icon: '🥂', label: 'Confraternização Corporativa' }
+    ];
+
+    const SOCIAL_MENUS = [
+      { val: 'Coffee', icon: '☕', label: 'Coffee' },
+      { val: 'Finger food', icon: '🍢', label: 'Finger food' },
+      { val: 'Buffet', icon: '🍽️', label: 'Buffet' },
+      { val: 'Empratado', icon: '🍷', label: 'Empratado' },
+      { val: 'Mesas Gourmet', icon: '🥐', label: 'Mesas Gourmet' }
+    ];
+
+    const CORP_MENUS = [
+      { val: 'Welcome Coffee & Coffee Break', icon: '☕', label: 'Welcome Coffee & Coffee Break' },
+      { val: 'Brunch & Mesas Gourmet', icon: '🥐', label: 'Brunch & Mesas Gourmet' },
+      { val: 'Coquetel & Finger Food', icon: '🍸', label: 'Coquetel & Finger Food' },
+      { val: 'Almoço ou Jantar Executivo', icon: '🍽️', label: 'Almoço ou Jantar Executivo' },
+      { val: 'Coffee Station / Serviço Contínuo', icon: '🫖', label: 'Coffee Station / Serviço Contínuo' },
+      { val: 'Atendimento VIP / Camarim', icon: '⭐', label: 'Atendimento VIP / Camarim' }
+    ];
 
     // --- Estado do Simulador de Evento ---
     const simState = {
-      scope: 'combo', // 'combo', 'gastro', 'espaco'
+      scope: 'cf', // 'cf', 'gastro', 'corp'
       event: 'Casamento',
-      guests: 120,
-      menu: 'Jantar Franco-Americano'
+      date: '',
+      venue: 'Casa Fratello - Cachoeirinha',
+      guests: 100,
+      menu: 'Buffet'
     };
 
     // --- Alternância de Tema (Dark / Light) com Persistência ---
@@ -1004,28 +1116,29 @@
     const htmlElem = document.documentElement;
 
     function applyTheme(theme) {
-      htmlElem.setAttribute('data-theme', theme);
-      localStorage.setItem('fratello_theme', theme);
-      updateThemeIcon(theme);
+      const activeTheme = theme === 'light' ? 'light' : 'dark';
+      htmlElem.setAttribute('data-theme', activeTheme);
+      localStorage.setItem('fratello_theme_v2', activeTheme);
+      updateThemeIcon(activeTheme);
     }
 
     function updateThemeIcon(theme) {
       const themeIcon = document.getElementById('themeIcon');
       if (theme === 'light') {
-        // Ícone de Lua
+        // Ícone de Lua (para voltar ao modo escuro)
         themeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
       } else {
-        // Ícone de Sol
+        // Ícone de Sol (para alternar para modo claro)
         themeIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>`;
       }
     }
 
-    // Inicializar Tema Salvo ou Padrão Escuro
-    const savedTheme = localStorage.getItem('fratello_theme') || 'dark';
+    // Carregamento Default: Modo Noturno (Dark)
+    const savedTheme = localStorage.getItem('fratello_theme_v2') || 'dark';
     applyTheme(savedTheme);
 
     themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = htmlElem.getAttribute('data-theme');
+      const currentTheme = htmlElem.getAttribute('data-theme') || 'dark';
       const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
       applyTheme(nextTheme);
     });
@@ -1107,27 +1220,77 @@
 
         if (target === 'combo') {
           heroTitle.innerHTML = `Celebrações que encantam o olhar e <span class="title-accent">eternizam no paladar.</span>`;
-          heroDesc.innerHTML = `A união perfeita entre a gastronomia refinada da Fratello e a estrutura sofisticada da <strong>Casa Fratello</strong> em Cachoeirinha. Eventos completos com buffet próprio incluso e comodidade total.`;
+          heroDesc.innerHTML = `<strong>Casa Fratello:</strong> realizamos eventos completos, reunindo espaço, decoração, gastronomia autoral, bebidas, atendimento e estrutura em um único lugar.`;
         } else if (target === 'gastro') {
           heroTitle.innerHTML = `A Alta Gastronomia de Eventos <span class="title-accent">Onde Você Estiver.</span>`;
-          heroDesc.innerHTML = `Cardápios autorais, ilhas gastronômicas exuberantes e jantares empratados preparados sob medida pelo nosso Chef para casamentos, formaturas e celebrações em sítios, condomínios e outras casas de festas.`;
-        } else if (target === 'coffeebreak') {
-          heroTitle.innerHTML = `Coffee Break Corporativo com <span class="title-accent">Sabor e Sofisticação.</span>`;
-          heroDesc.innerHTML = `Cafés especiais moídos na hora, croissants folhados artesanais, mini quiches e pâtisserie fina para elevar o nível de reuniões de diretoria, treinamentos, congressos e convenções corporativas.`;
+          heroDesc.innerHTML = `<strong>Fratello Gastronomia:</strong> levamos nosso catering ao local da sua preferência, com gastronomia e bebidas personalizadas para eventos sociais e corporativos, feiras, congressos, formaturas, aniversários, casamentos e ativações de marca.`;
         }
       });
     });
 
-    // --- Simulador Interativo: Funções e WhatsApp Dispatcher ---
-    function selectSimOption(btn) {
-      const step = btn.getAttribute('data-step');
-      const val = btn.getAttribute('data-val');
-      
+    // --- Simulador Interativo: Funções e Renderização Dinâmica ---
+    function selectSimScope(scope, btn) {
+      simState.scope = scope;
       const parent = btn.parentElement;
       parent.querySelectorAll('.step-option-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      simState[step] = val;
+      const venueInputGroup = document.getElementById('venueInputGroup');
+      const guestSlider = document.getElementById('guestSlider');
+      const sliderTicks = document.getElementById('sliderTicks');
+
+      if (scope === 'cf') {
+        venueInputGroup.style.display = 'none';
+        simState.venue = 'Casa Fratello - Cachoeirinha';
+        guestSlider.max = 150;
+        if (simState.guests > 150) {
+          simState.guests = 120;
+          guestSlider.value = 120;
+          document.getElementById('guestDisplay').textContent = 120;
+        }
+        sliderTicks.innerHTML = `
+          <span>40 (Intimista)</span>
+          <span>120 (Sentadas)</span>
+          <span>150 (Formato Híbrido)</span>
+        `;
+      } else {
+        venueInputGroup.style.display = 'block';
+        guestSlider.max = 300;
+        sliderTicks.innerHTML = `
+          <span>30 (Pequeno Porte)</span>
+          <span>150 (Médio Porte)</span>
+          <span>250+ (Grande Porte / Feiras)</span>
+        `;
+      }
+
+      renderStep2Options();
+      renderStep4Options();
+      renderSimulatorSummary();
+    }
+
+    function renderStep2Options() {
+      const grid = document.getElementById('step2OptionsGrid');
+      const events = simState.scope === 'corp' ? CORP_EVENTS : SOCIAL_EVENTS;
+      
+      // Ajustar valor padrão caso a seleção atual não exista na nova lista
+      const exists = events.some(e => e.val === simState.event);
+      if (!exists) {
+        simState.event = events[0].val;
+      }
+
+      grid.innerHTML = events.map(e => `
+        <button class="step-option-btn ${simState.event === e.val ? 'active' : ''}" data-val="${e.val}" onclick="selectSimEvent('${e.val}', this)">
+          <span class="step-option-icon">${e.icon}</span>
+          <span>${e.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectSimEvent(eventVal, btn) {
+      simState.event = eventVal;
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.step-option-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
       renderSimulatorSummary();
     }
 
@@ -1137,73 +1300,147 @@
       renderSimulatorSummary();
     }
 
+    function updateSimDate(val) {
+      simState.date = val;
+      renderSimulatorSummary();
+    }
+
+    function updateSimVenue(val) {
+      simState.venue = val;
+      renderSimulatorSummary();
+    }
+
+    function renderStep4Options() {
+      const grid = document.getElementById('step4OptionsGrid');
+      const menus = simState.scope === 'corp' ? CORP_MENUS : SOCIAL_MENUS;
+
+      const exists = menus.some(m => m.val === simState.menu);
+      if (!exists) {
+        simState.menu = menus[0].val;
+      }
+
+      grid.innerHTML = menus.map(m => `
+        <button class="step-option-btn ${simState.menu === m.val ? 'active' : ''}" data-val="${m.val}" onclick="selectSimMenu('${m.val}', this)">
+          <span class="step-option-icon">${m.icon}</span>
+          <span>${m.label}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectSimMenu(menuVal, btn) {
+      simState.menu = menuVal;
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.step-option-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSimulatorSummary();
+    }
+
+    function formatBrazilianDate(isoDate) {
+      if (!isoDate) return 'A definir';
+      const parts = isoDate.split('-');
+      if (parts.length === 3) {
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+      return isoDate;
+    }
+
     function renderSimulatorSummary() {
       const summaryTitle = document.getElementById('summaryTitle');
+      const summaryScope = document.getElementById('summaryScope');
       const summaryEvent = document.getElementById('summaryEvent');
+      const summaryDate = document.getElementById('summaryDate');
+      const summaryVenue = document.getElementById('summaryVenue');
       const summaryGuests = document.getElementById('summaryGuests');
       const summaryMenu = document.getElementById('summaryMenu');
-      const summaryVenue = document.getElementById('summaryVenue');
       const summaryBenefits = document.getElementById('summaryBenefits');
       const simWhatsAppBtn = document.getElementById('simWhatsAppBtn');
 
       summaryEvent.textContent = simState.event;
+      summaryDate.textContent = formatBrazilianDate(simState.date);
       summaryGuests.textContent = `${simState.guests} pessoas`;
       summaryMenu.textContent = simState.menu;
 
       let phoneTarget = CONTACTS.gastroPhone;
-      let scopeLabel = '';
+      let scopeTitle = '';
+      let venueDisplay = '';
 
-      if (simState.scope === 'combo') {
-        summaryTitle.textContent = 'Combo Casa Fratello (Espaço + Buffet)';
-        summaryVenue.textContent = 'Salão Nobre Casa Fratello (Cachoeirinha)';
-        summaryBenefits.innerHTML = `<strong>Vantagens do Combo:</strong> Salão 100% climatizado com mobiliário nobre incluso, suíte privativa de noiva/debutante, isolamento acústico na pista de dança e buffet completo com degustação prévia.`;
+      if (simState.scope === 'cf') {
+        scopeTitle = 'Casa Fratello (Evento completo)';
+        venueDisplay = 'Casa Fratello - Cachoeirinha';
+        summaryTitle.textContent = 'Casa Fratello (Evento completo)';
+        summaryScope.textContent = 'Casa Fratello';
+        summaryVenue.textContent = venueDisplay;
+        summaryBenefits.innerHTML = `<strong>Experiência Casa Fratello:</strong> espaço climatizado, gastronomia própria, bebidas, mobiliário, equipe de atendimento, DJ, iluminação, pista de dança, lounge e espaço reservado para o anfitrião. A composição final dos serviços será definida conforme o formato e o pacote escolhido.`;
         phoneTarget = CONTACTS.espacoPhone;
-        scopeLabel = 'Combo Casa Fratello (Espaço + Gastronomia)';
       } else if (simState.scope === 'gastro') {
-        summaryTitle.textContent = 'Fratello Gastronomia (Buffet Externo)';
-        summaryVenue.textContent = 'No local escolhido pelo cliente (RS)';
-        summaryBenefits.innerHTML = `<strong>Vantagens da Gastronomia:</strong> Menu 100% autoral pelo Chef, louças finas, sousplats, degustação prévia e equipe completa de garçons e apoio à copa.`;
+        scopeTitle = 'Fratello Gastronomia (No local do seu evento)';
+        venueDisplay = simState.venue.trim() || 'No local da sua preferência';
+        summaryTitle.textContent = 'Fratello Gastronomia';
+        summaryScope.textContent = 'Fratello Gastronomia (Externo)';
+        summaryVenue.textContent = venueDisplay;
+        summaryBenefits.innerHTML = `<strong>Experiência Fratello Gastronomia:</strong> gastronomia e bebidas personalizadas, equipe completa e operação planejada de acordo com o perfil do evento e a estrutura disponível no local. A composição final dos serviços será definida após a análise das informações e necessidades do projeto.`;
         phoneTarget = CONTACTS.gastroPhone;
-        scopeLabel = 'Gastronomia Externa (Buffet para o meu local)';
-      } else if (simState.scope === 'coffeebreak') {
-        summaryTitle.textContent = 'Coffee Break & Brunch Corporativo';
-        summaryVenue.textContent = 'Na sua empresa ou na Casa Fratello';
-        summaryBenefits.innerHTML = `<strong>Vantagens Corporativas:</strong> Cafés especiais em grãos moídos na hora, croissants folhados, mini quiches assadas, frutas laminadas, sucos naturais e pontualidade britânica para sua equipe.`;
+      } else if (simState.scope === 'corp') {
+        scopeTitle = 'Experiência Corporativa Fratello';
+        venueDisplay = simState.venue.trim() || 'Na sua empresa ou local do evento';
+        summaryTitle.textContent = 'Experiência Corporativa Fratello';
+        summaryScope.textContent = 'Corporativo & Catering';
+        summaryVenue.textContent = venueDisplay;
+        summaryBenefits.innerHTML = `<strong>Experiência Corporativa Fratello:</strong> menu personalizado, apresentação alinhada ao perfil da empresa, equipe treinada e operação planejada conforme a programação, o número de participantes e a estrutura do local. A composição final dos serviços será definida de acordo com as necessidades do evento.`;
         phoneTarget = CONTACTS.gastroPhone;
-        scopeLabel = 'Coffee Break Corporativo';
       }
 
-      // Montar mensagem para o WhatsApp com quebras de linha codificadas
+      // Montar mensagem para o WhatsApp com todos os dados preenchidos
+      const formattedDate = formatBrazilianDate(simState.date);
       const msg = encodeURIComponent(
         `Olá equipe Fratello!\n\n` +
         `Gostaria de uma proposta personalizada para o meu evento:\n` +
-        `• Modalidade: ${scopeLabel}\n` +
+        `• Modalidade: ${scopeTitle}\n` +
         `• Tipo de Evento: ${simState.event}\n` +
-        `• Convidados Previstos: ${simState.guests} pessoas\n` +
-        (simState.scope !== 'espaco' ? `• Estilo de Menu: ${simState.menu}\n` : '') +
-        `\nPoderiam verificar disponibilidade de datas e me enviar os detalhes? Obrigado!`
+        `• Data Prevista: ${formattedDate}\n` +
+        `• Local Previsto: ${venueDisplay}\n` +
+        `• Participantes Estimados: ${simState.guests} pessoas\n` +
+        `• Formato Gastronômico: ${simState.menu}\n\n` +
+        `Poderiam verificar disponibilidade e me enviar os detalhes? Obrigado!`
       );
 
       simWhatsAppBtn.href = `https://wa.me/${phoneTarget}?text=${msg}`;
     }
 
-    // Inicializar resumo do simulador
+    // Inicializar passos e resumo do simulador
+    renderStep2Options();
+    renderStep4Options();
     renderSimulatorSummary();
+
+    // --- Carrossel de Fotos da Galeria ---
+    function slideGallery(direction) {
+      const track = document.getElementById('galleryTrack');
+      if (!track) return;
+      const card = track.querySelector('.gallery-card:not([style*="display: none"])');
+      const cardWidth = card ? card.offsetWidth + 22 : 320;
+      track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+    }
 
     // --- Filtros da Galeria ---
     function filterGallery(category, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
-      const cards = document.querySelectorAll('.gallery-card');
+      const cards = document.querySelectorAll('.gallery-carousel-track .gallery-card');
       cards.forEach(card => {
         const cat = card.getAttribute('data-cat');
         if (category === 'all' || cat === category) {
-          card.style.display = 'block';
+          card.style.display = '';
         } else {
           card.style.display = 'none';
         }
       });
+
+      // Resetar rolagem do carrossel para o início
+      const track = document.getElementById('galleryTrack');
+      if (track) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      }
     }
 
     // --- Lightbox Modal ---
@@ -1247,6 +1484,32 @@
 
       if (!isActive) {
         item.classList.add('active');
+      }
+    }
+
+    // --- Traçar Rota no Google Maps (Origem: Localização Atual / Destino: Casa Fratello) ---
+    function openGoogleMapsRoute(e) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const destination = encodeURIComponent('Casa Fratello, Cachoeirinha - RS');
+      const defaultUrl = `https://www.google.com/maps/dir/?api=1&destination=${destination}`;
+
+      if ('geolocation' in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            window.open(`https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=${destination}`, '_blank');
+          },
+          () => {
+            window.open(defaultUrl, '_blank');
+          },
+          { timeout: 4000, enableHighAccuracy: true }
+        );
+      } else {
+        window.open(defaultUrl, '_blank');
       }
     }
   </script>

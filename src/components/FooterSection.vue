@@ -22,15 +22,15 @@
           </div>
         </div>
 
-        <!-- Coluna Gastronomia & Coffee Break -->
+        <!-- Coluna Gastronomia -->
         <div class="footer-col">
           <h4>Fratello Gastronomia</h4>
           <ul class="footer-links">
-            <li><a href="#nichos">Menus de Casamento</a></li>
-            <li><a href="#coffeebreak">Coffee Break Corporativo</a></li>
-            <li><a href="#nichos">Finger Foods & Grazing</a></li>
-            <li><a href="#nichos">Jantares Empratados</a></li>
-            <li><a :href="`https://wa.me/${gastroPhone}`" target="_blank">Falar com Buffet & Coffee (WhatsApp)</a></li>
+            <li><a href="#nichos">Welcome Coffee, Brunch & Antepastos</a></li>
+            <li><a href="#nichos">Coquetéis & Finger Food</a></li>
+            <li><a href="#nichos">Buffets & Jantares Empratados</a></li>
+            <li><a href="#nichos">Curadoria & Degustação Prévia</a></li>
+            <li><a :href="`https://wa.me/${gastroPhone}`" target="_blank">Falar com Fratello Gastronomia (WhatsApp)</a></li>
           </ul>
         </div>
 
@@ -87,11 +87,11 @@
 
 <script setup>
 defineProps({
-  gastroPhone: { type: String, default: '5551999990001' },
-  gastroDisplay: { type: String, default: '(51) 99999-0001' },
-  gastroInsta: { type: String, default: 'fratellogastronomia' },
-  espacoPhone: { type: String, default: '5551999990002' },
-  espacoDisplay: { type: String, default: '(51) 99999-0002' },
-  espacoInsta: { type: String, default: 'casafratello' }
+  gastroPhone: { type: String, default: '5551991314007' },
+  gastroDisplay: { type: String, default: '(51) 99131-4007' },
+  gastroInsta: { type: String, default: 'fratello.gastronomia' },
+  espacoPhone: { type: String, default: '5551991658385' },
+  espacoDisplay: { type: String, default: '(51) 99165-8385' },
+  espacoInsta: { type: String, default: 'fratello.eventos' }
 })
 </script>

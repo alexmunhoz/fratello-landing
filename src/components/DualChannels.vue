@@ -9,103 +9,103 @@
         </p>
       </div>
 
-      <div class="dual-channels-grid">
-        <!-- Card 1: Fratello Gastronomia & Coffee Break -->
-        <div class="channel-card">
-          <div class="channel-badge">Buffet & Coffee Break Especializado</div>
+      <div class="dual-channels-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; align-items: stretch;">
+        <!-- Card 1: Fratello Gastronomia -->
+        <div class="channel-card" style="display: flex; flex-direction: column; height: 100%;">
+          <div class="channel-badge">GASTRONOMIA PARA EVENTOS SOCIAIS E CORPORATIVOS</div>
           <h3 class="channel-title">Fratello Gastronomia</h3>
           <p class="channel-description">
-            Criações culinárias que aliam técnicas da alta gastronomia à memória afetiva. Elaboramos buffets completos para celebrações em locais externos e fornecemos serviços corporativos de <strong>Coffee Break & Brunch</strong> para empresas em todo o RS.
+            Levamos a experiência da Fratello ao local escolhido por você, com soluções gastronômicas personalizadas para eventos sociais e corporativos, feiras, congressos, formaturas, aniversários, casamentos e ativações de marca. Unimos gastronomia, apresentação e cuidado em cada detalhe para criar uma experiência alinhada ao perfil de cada evento.
           </p>
 
-          <ul class="channel-features">
+          <ul class="channel-features" style="flex-grow: 1; margin-bottom: 24px;">
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Menus volantes, finger food contemporâneo e grazing tables</span>
+              <span>Welcome Coffee, Coffee Break, Brunch e mesas de antepastos</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Jantares empratados e estações ao vivo de risotos & massas</span>
+              <span>Coquetéis, Finger Food, menus volantes e estações gastronômicas</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Coffee Break corporativo com cafés especiais, viennoiserie e quiches</span>
+              <span>Buffets e jantares empratados</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon">✓</span>
-              <span>Degustação prévia para anfitriões e consultoria gastronômica</span>
+              <span>Curadoria personalizada, degustação prévia, equipe treinada e operação completa</span>
             </li>
           </ul>
 
           <!-- Box Instagram Gastronomia -->
-          <div class="channel-social-box">
+          <div class="channel-social-box" style="margin-top: auto; margin-bottom: 24px; min-height: 84px;">
             <div class="social-profile-info">
               <div class="social-avatar">
-                <div class="social-avatar-inner">🍷</div>
+                <img src="/assets/img/instagram-gastronomia.jpg" :alt="`@${gastroInsta}`" class="social-avatar-img">
               </div>
               <div>
                 <div class="social-handle">@{{ gastroInsta }}</div>
-                <div class="social-hint">Pratos autorais, coffee breaks e bastidores</div>
+                <div class="social-hint">Eventos, gastronomia e bastidores da Fratello</div>
               </div>
             </div>
-            <a :href="`https://instagram.com/${gastroInsta}`" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm">
-              Ver Perfil
+            <a :href="`https://instagram.com/${gastroInsta}`" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm" style="white-space: nowrap; flex-shrink: 0;">
+              Ver Instagram
             </a>
           </div>
 
           <!-- Ação WhatsApp Gastronomia -->
           <div class="channel-actions">
-            <a :href="`https://wa.me/${gastroPhone}?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20proposta%20de%20buffet%20ou%20coffee%20break%20com%20a%20Fratello%20Gastronomia.`" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
+            <a :href="`https://wa.me/${gastroPhone}?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20uma%20proposta%20com%20a%20Fratello%20Gastronomia.`" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.954 3.011.954l.004-.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.769-5.766zm9.969 5.766c0 5.421-4.407 9.828-9.828 9.828-1.745 0-3.376-.457-4.793-1.253l-5.379 1.409 1.433-5.244c-.878-1.468-1.383-3.185-1.383-5.018 0-5.421 4.407-9.828 9.828-9.828 5.421 0 9.828 4.407 9.828 9.828z"/>
               </svg>
-              <span>WhatsApp Gastronomia & Coffee Break</span>
+              <span>Whatsapp Fratello Gastronomia</span>
             </a>
           </div>
         </div>
 
         <!-- Card 2: Casa Fratello -->
-        <div class="channel-card">
+        <div class="channel-card" style="display: flex; flex-direction: column; height: 100%;">
           <div class="channel-badge" style="background: var(--dourado-glow); color: var(--dourado); border: 1px solid var(--borda-dourada);">
-            Espaço com Gastronomia Própria Inclusa
+            EVENTOS COMPLETOS EM CACHOEIRINHA
           </div>
           <h3 class="channel-title">Casa Fratello</h3>
           <p class="channel-description">
-            O cenário perfeito em Cachoeirinha com serviço gastronômico exclusivo incluso. Não trabalhamos com locação isolada sem buffet: oferecemos a experiência completa com espaço nobre, mobiliário contemporâneo e buffet impecável no mesmo lugar.
+            Mais do que um espaço, a Casa Fratello oferece uma experiência completa para casamentos, aniversários, 15 anos, formaturas e eventos corporativos. Reunimos ambiente, gastronomia própria, bebidas, atendimento e estrutura em um único lugar, para que você aproveite cada momento com tranquilidade.
           </p>
 
-          <ul class="channel-features">
+          <ul class="channel-features" style="flex-grow: 1; margin-bottom: 24px;">
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Salão nobre com ar-condicionado central de alta capacidade</span>
+              <span>Ambiente climatizado, acessível e versátil para até 150 convidados</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Mobiliário completo incluso (mesas, cadeiras nobres e lounges)</span>
+              <span>Gastronomia própria, bebidas, recepcionista e equipe completa de atendimento</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Pista de dança integrada com estrutura de iluminação cênica</span>
+              <span>Mobiliário, louças, rouparia e decoração conforme o pacote escolhido</span>
             </li>
             <li class="channel-feature-item">
               <span class="channel-feature-icon" style="color: var(--dourado);">✓</span>
-              <span>Suíte privativa para noivas e debutantes com conforto total</span>
+              <span>DJ, iluminação, pista de dança, lounge e espaço reservado para o anfitrião</span>
             </li>
           </ul>
 
           <!-- Box Instagram Casa Fratello -->
-          <div class="channel-social-box">
+          <div class="channel-social-box" style="margin-top: auto; margin-bottom: 24px; min-height: 84px;">
             <div class="social-profile-info">
               <div class="social-avatar">
-                <div class="social-avatar-inner" style="color: var(--dourado);">🏛️</div>
+                <img src="/assets/img/instagram-eventos.jpg" :alt="`@${espacoInsta}`" class="social-avatar-img">
               </div>
               <div>
                 <div class="social-handle">@{{ espacoInsta }}</div>
-                <div class="social-hint">Cenários, decorações e eventos no salão</div>
+                <div class="social-hint">Eventos, ambientes e bastidores da Casa Fratello</div>
               </div>
             </div>
-            <a :href="`https://instagram.com/${espacoInsta}`" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm">
-              Ver Perfil
+            <a :href="`https://instagram.com/${espacoInsta}`" target="_blank" rel="noopener noreferrer" class="btn btn-outline-terracota btn-sm" style="white-space: nowrap; flex-shrink: 0;">
+              Ver Instagram
             </a>
           </div>
 
@@ -115,7 +115,7 @@
               <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.698c.969.587 1.961.954 3.011.954l.004-.001c3.181 0 5.767-2.586 5.768-5.766 0-3.18-2.587-5.766-5.769-5.766zm9.969 5.766c0 5.421-4.407 9.828-9.828 9.828-1.745 0-3.376-.457-4.793-1.253l-5.379 1.409 1.433-5.244c-.878-1.468-1.383-3.185-1.383-5.018 0-5.421 4.407-9.828 9.828-9.828 5.421 0 9.828 4.407 9.828 9.828z"/>
               </svg>
-              <span>WhatsApp Casa Fratello (Espaço + Buffet)</span>
+              <span>Whatsapp Casa Fratello</span>
             </a>
           </div>
         </div>
@@ -126,9 +126,9 @@
 
 <script setup>
 defineProps({
-  gastroPhone: { type: String, default: '5551999990001' },
-  gastroInsta: { type: String, default: 'fratellogastronomia' },
-  espacoPhone: { type: String, default: '5551999990002' },
-  espacoInsta: { type: String, default: 'casafratello' }
+  gastroPhone: { type: String, default: '5551991314007' },
+  gastroInsta: { type: String, default: 'fratello.gastronomia' },
+  espacoPhone: { type: String, default: '5551991658385' },
+  espacoInsta: { type: String, default: 'fratello.eventos' }
 })
 </script>

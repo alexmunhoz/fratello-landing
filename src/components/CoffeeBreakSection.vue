@@ -54,6 +54,6 @@
 
 <script setup>
 defineProps({
-  gastroPhone: { type: String, default: '5551999990001' }
+  gastroPhone: { type: String, default: '5551991314007' }
 })
 </script>

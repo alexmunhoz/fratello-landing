@@ -14,7 +14,7 @@ O projeto foi construído para eliminar totalmente a aparência genérica e fria
 
 2. **Canais Separados de WhatsApp & Instagram**:
    - Botões com mensagens personalizadas pré-configuradas para o WhatsApp de Gastronomia ou para a Casa Fratello.
-   - Cards visuais dedicados para cada perfil do Instagram (`@fratellogastronomia` e `@casafratello`).
+   - Cards visuais dedicados para cada perfil do Instagram (`@fratello.gastronomia` e `@fratello.eventos`).
    - Widget flutuante no canto inferior direito com menu de escolha rápida.
 
 3. **Simulador Interativo ("Monte seu Evento")**:
@@ -92,12 +92,12 @@ npm run dev
 No arquivo `index.html` (por volta da linha 395) ou em `src/App.vue`:
 ```javascript
 const contacts = {
-  gastroPhone: '5551999990001',      // Coloque o DDD + número do WhatsApp de Gastronomia
-  gastroDisplay: '(51) 99999-0001',  // Formato exibido no rodapé
-  gastroInsta: 'fratellogastronomia', // Usuário do Instagram de Gastronomia
-  espacoPhone: '5551999990002',      // Coloque o DDD + número do WhatsApp da Casa Fratello
-  espacoDisplay: '(51) 99999-0002',  // Formato exibido no rodapé
-  espacoInsta: 'casafratello'        // Usuário do Instagram da Casa de Festas
+  gastroPhone: '5551991314007',      // Fratello Gastronomia
+  gastroDisplay: '(51) 99131-4007',  // Formato exibido no rodapé
+  gastroInsta: 'fratello.gastronomia', // Usuário do Instagram de Gastronomia
+  espacoPhone: '5551991658385',      // Casa Fratello
+  espacoDisplay: '(51) 99165-8385',  // Formato exibido no rodapé
+  espacoInsta: 'fratello.eventos'     // Usuário do Instagram da Casa Fratello
 };
 ```
 Ao atualizar esses dados, todos os botões da página, links de WhatsApp, rodapé e simulador de orçamento passam a usar os números reais automaticamente!

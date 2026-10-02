@@ -10,10 +10,9 @@
       <!-- Menu Desktop -->
       <nav>
         <ul class="nav-menu">
-          <li><a href="#sobre" class="nav-link">A Fratello</a></li>
+          <li><a href="#inicio" class="nav-link">A Fratello</a></li>
           <li><a href="#nichos" class="nav-link">Serviços</a></li>
           <li><a href="#simulador" class="nav-link">Monte seu Evento</a></li>
-          <li><a href="#coffeebreak" class="nav-link">Coffee Break</a></li>
           <li><a href="#galeria" class="nav-link">Galeria</a></li>
           <li><a href="#estrutura" class="nav-link">Casa Fratello</a></li>
           <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
@@ -36,15 +35,19 @@
           </button>
 
           <div class="dropdown-menu" :class="{ active: isDropdownOpen }">
-            <a :href="`https://wa.me/${gastroPhone}?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia%20(buffet%20ou%20coffee%20break).`" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <div class="dropdown-item-icon">🍷</div>
+            <a :href="`https://wa.me/${gastroPhone}?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20Fratello%20Gastronomia.`" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+              <div class="dropdown-item-icon">
+                <img src="/assets/img/instagram-gastronomia.jpg" alt="@fratello.gastronomia" class="dropdown-item-img">
+              </div>
               <div>
-                <div class="dropdown-item-title">Fratello Gastronomia & Coffee Break</div>
-                <div class="dropdown-item-desc">Buffet externo, jantares e coffee break corporativo.</div>
+                <div class="dropdown-item-title">Fratello Gastronomia</div>
+                <div class="dropdown-item-desc">Buffet externo, jantares e eventos sociais/corporativos.</div>
               </div>
             </a>
             <a :href="`https://wa.me/${espacoPhone}?text=Ol%C3%A1!%20Gostaria%20de%20consultar%20datas%20e%20valores%20para%20o%20sal%C3%A3o%20Casa%20Fratello%20em%20Cachoeirinha.`" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <div class="dropdown-item-icon">🏛️</div>
+              <div class="dropdown-item-icon">
+                <img src="/assets/img/instagram-eventos.jpg" alt="@fratello.eventos" class="dropdown-item-img">
+              </div>
               <div>
                 <div class="dropdown-item-title">Casa Fratello (Espaço + Buffet)</div>
                 <div class="dropdown-item-desc">Eventos completos com gastronomia própria em Cachoeirinha.</div>
@@ -82,10 +85,9 @@
           <button @click="isDrawerOpen = false" style="color: var(--texto); font-size: 1.5rem; line-height: 1;">&times;</button>
         </div>
         <ul class="mobile-drawer-links">
-          <li><a href="#sobre" @click="isDrawerOpen = false">A Fratello</a></li>
+          <li><a href="#inicio" @click="isDrawerOpen = false">A Fratello</a></li>
           <li><a href="#nichos" @click="isDrawerOpen = false">Serviços</a></li>
           <li><a href="#simulador" @click="isDrawerOpen = false">Monte seu Evento</a></li>
-          <li><a href="#coffeebreak" @click="isDrawerOpen = false">Coffee Break Corporativo</a></li>
           <li><a href="#galeria" @click="isDrawerOpen = false">Galeria de Fotos</a></li>
           <li><a href="#estrutura" @click="isDrawerOpen = false">Casa Fratello</a></li>
           <li><a href="#depoimentos" @click="isDrawerOpen = false">Depoimentos</a></li>
@@ -94,7 +96,7 @@
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px;">
         <a :href="`https://wa.me/${gastroPhone}`" target="_blank" class="btn btn-whatsapp btn-sm" style="width: 100%;">
-          WhatsApp Gastronomia & Coffee Break
+          WhatsApp Fratello Gastronomia
         </a>
         <a :href="`https://wa.me/${espacoPhone}`" target="_blank" class="btn btn-primary btn-sm" style="width: 100%;">
           WhatsApp Casa Fratello (Espaço + Buffet)
@@ -108,8 +110,8 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 
 defineProps({
-  gastroPhone: { type: String, default: '5551999990001' },
-  espacoPhone: { type: String, default: '5551999990002' }
+  gastroPhone: { type: String, default: '5551991314007' },
+  espacoPhone: { type: String, default: '5551991658385' }
 })
 
 const isScrolled = ref(false)
@@ -132,13 +134,13 @@ function toggleTheme() {
   isLight.value = !isLight.value
   const theme = isLight.value ? 'light' : 'dark'
   document.documentElement.setAttribute('data-theme', theme)
-  localStorage.setItem('fratello_theme', theme)
+  localStorage.setItem('fratello_theme_v2', theme)
 }
 
 onMounted(() => {
   window.addEventListener('scroll', handleScroll)
   document.addEventListener('click', handleClickOutside)
-  const saved = localStorage.getItem('fratello_theme') || 'dark'
+  const saved = localStorage.getItem('fratello_theme_v2') || 'dark'
   isLight.value = saved === 'light'
   document.documentElement.setAttribute('data-theme', saved)
 })
