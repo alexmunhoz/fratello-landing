@@ -61,7 +61,7 @@
             <!-- Passo 2: Tipo de Celebração / Evento -->
             <div>
               <div class="step-label">Passo 2 • Tipo de Celebração</div>
-              <div class="step-options-grid">
+              <div class="step-options-grid step-options-single-row">
                 <button 
                   v-for="evt in currentEventOptions" 
                   :key="evt.val"
@@ -111,7 +111,7 @@
             <!-- Passo 4: Formato Gastronômico -->
             <div>
               <div class="step-label">Passo 4 • Formato Gastronômico</div>
-              <div class="step-options-grid">
+              <div class="step-options-grid step-options-single-row">
                 <button 
                   v-for="menu in currentMenuOptions" 
                   :key="menu.val"

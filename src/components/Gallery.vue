@@ -255,21 +255,48 @@ function closeLightbox() {
 .gallery-filters {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
   margin-bottom: 36px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.gallery-filters::-webkit-scrollbar {
+  display: none;
 }
 
 .filter-btn {
   background: var(--card-fundo);
   border: 1px solid var(--borda-suave);
   color: var(--texto-suave);
-  padding: 10px 24px;
+  padding: 9px 14px;
   cursor: pointer;
   border-radius: var(--raio-pill);
-  font-size: 0.9rem;
+  font-size: 0.79rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: var(--transicao-suave);
+}
+
+@media (max-width: 1180px) {
+  .gallery-filters {
+    gap: 6px;
+  }
+  .filter-btn {
+    padding: 8px 11px;
+    font-size: 0.74rem;
+  }
+}
+
+@media (max-width: 920px) {
+  .gallery-filters {
+    justify-content: flex-start;
+    padding-bottom: 4px;
+  }
 }
 
 .filter-btn:hover {

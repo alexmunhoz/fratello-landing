@@ -2,21 +2,26 @@
   <header class="site-header" :class="{ scrolled: isScrolled }">
     <div class="container header-inner">
       <!-- Marca / Logo -->
-      <a href="#inicio" class="brand-link">
+      <a href="#inicio" class="brand-link" @click.prevent="emitNavigate('inicio')">
         <span class="brand-name">FRATELLO<span>.</span></span>
         <span class="brand-subtext">Gastronomia & Casa de Eventos</span>
       </a>
 
       <!-- Menu Desktop -->
       <nav>
-        <ul class="nav-menu">
-          <li><a href="#inicio" class="nav-link">A Fratello</a></li>
-          <li><a href="#nichos" class="nav-link">Serviços</a></li>
-          <li><a href="#simulador" class="nav-link">Monte seu Evento</a></li>
-          <li><a href="#galeria" class="nav-link">Galeria</a></li>
-          <li><a href="#estrutura" class="nav-link">Casa Fratello</a></li>
-          <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
-          <li><a href="#faq" class="nav-link">Dúvidas</a></li>
+        <ul class="nav-menu" :class="{ 'has-indicator': indicatorVisible }" ref="navMenuRef" @mouseleave="resetIndicator">
+          <li v-for="item in navItems" :key="item.id">
+            <a
+              :href="`#${item.id}`"
+              class="nav-link"
+              :class="{ active: activeSection === item.id }"
+              @mouseenter="moveIndicator($event.currentTarget)"
+              @click.prevent="emitNavigate(item.id)"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+          <li class="nav-sliding-indicator" :style="indicatorStyle" aria-hidden="true"></li>
         </ul>
       </nav>
 
@@ -73,25 +78,32 @@
       </div>
     </div>
 
+    <!-- Barra de Progresso Dourada / Terracota -->
+    <div class="header-progress-track" aria-hidden="true">
+      <div class="header-progress-bar" :style="{ width: `${scrollProgress}%` }"></div>
+    </div>
+
     <!-- Mobile Drawer -->
     <div class="mobile-drawer-backdrop" :class="{ active: isDrawerOpen }" @click="isDrawerOpen = false"></div>
     <aside class="mobile-drawer" :class="{ active: isDrawerOpen }">
       <div>
         <div class="mobile-drawer-header">
-          <a href="#inicio" class="brand-link" @click="isDrawerOpen = false">
+          <a href="#inicio" class="brand-link" @click.prevent="handleDrawerNavigate('inicio')">
             <span class="brand-name">FRATELLO<span>.</span></span>
             <span class="brand-subtext">Gastronomia & Casa de Festas</span>
           </a>
           <button @click="isDrawerOpen = false" style="color: var(--texto); font-size: 1.5rem; line-height: 1;">&times;</button>
         </div>
         <ul class="mobile-drawer-links">
-          <li><a href="#inicio" @click="isDrawerOpen = false">A Fratello</a></li>
-          <li><a href="#nichos" @click="isDrawerOpen = false">Serviços</a></li>
-          <li><a href="#simulador" @click="isDrawerOpen = false">Monte seu Evento</a></li>
-          <li><a href="#galeria" @click="isDrawerOpen = false">Galeria de Fotos</a></li>
-          <li><a href="#estrutura" @click="isDrawerOpen = false">Casa Fratello</a></li>
-          <li><a href="#depoimentos" @click="isDrawerOpen = false">Depoimentos</a></li>
-          <li><a href="#faq" @click="isDrawerOpen = false">Perguntas Frequentes</a></li>
+          <li v-for="item in drawerItems" :key="item.id">
+            <a
+              :href="`#${item.id}`"
+              :class="{ active: activeSection === item.id }"
+              @click.prevent="handleDrawerNavigate(item.id)"
+            >
+              {{ item.label }}
+            </a>
+          </li>
         </ul>
       </div>
       <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 24px;">
@@ -107,18 +119,73 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 
-defineProps({
+const props = defineProps({
   gastroPhone: { type: String, default: '5551991314007' },
-  espacoPhone: { type: String, default: '5551991658385' }
+  espacoPhone: { type: String, default: '5551991658385' },
+  activeSection: { type: String, default: 'inicio' },
+  scrollProgress: { type: Number, default: 0 }
 })
+
+const emit = defineEmits(['navigate'])
+
+const navItems = [
+  { id: 'inicio', label: 'A Fratello' },
+  { id: 'nichos', label: 'Serviços' },
+  { id: 'simulador', label: 'Monte seu Evento' },
+  { id: 'galeria', label: 'Galeria' },
+  { id: 'estrutura', label: 'Casa Fratello' },
+  { id: 'depoimentos', label: 'Depoimentos' },
+  { id: 'faq', label: 'Dúvidas' }
+]
+
+const drawerItems = [
+  { id: 'inicio', label: 'A Fratello' },
+  { id: 'nichos', label: 'Serviços' },
+  { id: 'simulador', label: 'Monte seu Evento' },
+  { id: 'galeria', label: 'Galeria de Fotos' },
+  { id: 'estrutura', label: 'Casa Fratello' },
+  { id: 'depoimentos', label: 'Depoimentos' },
+  { id: 'faq', label: 'Perguntas Frequentes' }
+]
 
 const isScrolled = ref(false)
 const isDropdownOpen = ref(false)
 const isDrawerOpen = ref(false)
 const isLight = ref(false)
 const dropdownRef = ref(null)
+const navMenuRef = ref(null)
+const indicatorVisible = ref(false)
+const indicatorStyle = ref({ width: '0px', transform: 'translateX(0px)' })
+
+function moveIndicator(linkEl) {
+  if (!navMenuRef.value || !linkEl) return
+  const menuRect = navMenuRef.value.getBoundingClientRect()
+  const linkRect = linkEl.getBoundingClientRect()
+  if (linkRect.width === 0) return
+  indicatorVisible.value = true
+  indicatorStyle.value = {
+    width: `${linkRect.width}px`,
+    transform: `translateX(${linkRect.left - menuRect.left}px)`
+  }
+}
+
+function resetIndicator() {
+  if (!navMenuRef.value) return
+  const activeLink = navMenuRef.value.querySelector('.nav-link.active')
+  if (activeLink) moveIndicator(activeLink)
+}
+
+function emitNavigate(sectionId) {
+  isDropdownOpen.value = false
+  emit('navigate', sectionId)
+}
+
+function handleDrawerNavigate(sectionId) {
+  isDrawerOpen.value = false
+  emit('navigate', sectionId)
+}
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 40
@@ -137,16 +204,23 @@ function toggleTheme() {
   localStorage.setItem('fratello_theme_v2', theme)
 }
 
+watch(() => props.activeSection, () => {
+  nextTick(resetIndicator)
+})
+
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll)
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', resetIndicator)
   document.addEventListener('click', handleClickOutside)
   const saved = localStorage.getItem('fratello_theme_v2') || 'dark'
   isLight.value = saved === 'light'
   document.documentElement.setAttribute('data-theme', saved)
+  nextTick(() => setTimeout(resetIndicator, 120))
 })
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', resetIndicator)
   document.removeEventListener('click', handleClickOutside)
 })
 </script>

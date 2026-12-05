@@ -16,7 +16,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Estilos Principais -->
-  <link rel="stylesheet" href="src/styles/main.css?v=2">
+  <link rel="stylesheet" href="src/styles/main.css?v=5">
 
   <!-- Carregamento Default Imediato: Modo Noturno -->
   <script>
@@ -27,6 +27,15 @@
   </script>
 </head>
 <body>
+
+  <!-- Véu Editorial de Transição Premium entre Seções -->
+  <div class="luxury-transition-veil" id="luxuryTransitionVeil" aria-hidden="true">
+    <div class="luxury-veil-content">
+      <span class="luxury-veil-brand">FRATELLO</span>
+      <div class="luxury-veil-title" id="luxuryVeilTitle">A Fratello</div>
+      <div class="luxury-veil-divider"></div>
+    </div>
+  </div>
 
   <!-- ========================================================================
        Site Header / Navegação Principal
@@ -41,14 +50,15 @@
 
       <!-- Menu Desktop -->
       <nav>
-        <ul class="nav-menu">
-          <li><a href="#inicio" class="nav-link">A Fratello</a></li>
+        <ul class="nav-menu" id="navMenu">
+          <li><a href="#inicio" class="nav-link active">A Fratello</a></li>
           <li><a href="#nichos" class="nav-link">Serviços</a></li>
           <li><a href="#simulador" class="nav-link">Monte seu Evento</a></li>
           <li><a href="#galeria" class="nav-link">Galeria</a></li>
           <li><a href="#estrutura" class="nav-link">Casa Fratello</a></li>
           <li><a href="#depoimentos" class="nav-link">Depoimentos</a></li>
           <li><a href="#faq" class="nav-link">Dúvidas</a></li>
+          <li class="nav-sliding-indicator" id="navSlidingIndicator" aria-hidden="true"></li>
         </ul>
       </nav>
 
@@ -105,6 +115,10 @@
           <span></span>
         </button>
       </div>
+    </div>
+    <!-- Barra de Progresso Dourada / Terracota -->
+    <div class="header-progress-track" aria-hidden="true">
+      <div class="header-progress-bar" id="headerProgressBar"></div>
     </div>
   </header>
 
@@ -367,7 +381,7 @@
             <!-- Passo 2: Tipo de Celebração / Evento -->
             <div>
               <div class="step-label" id="step2Label">Passo 2 • Tipo de Celebração</div>
-              <div class="step-options-grid" id="step2OptionsGrid">
+              <div class="step-options-grid step-options-single-row" id="step2OptionsGrid">
                 <!-- Inserido dinamicamente via JS conforme o escopo -->
               </div>
             </div>
@@ -392,7 +406,7 @@
             <!-- Passo 4: Formato Gastronômico -->
             <div>
               <div class="step-label">Passo 4 • Formato Gastronômico</div>
-              <div class="step-options-grid" id="step4OptionsGrid">
+              <div class="step-options-grid step-options-single-row" id="step4OptionsGrid">
                 <!-- Inserido dinamicamente via JS conforme o escopo -->
               </div>
             </div>
@@ -1225,6 +1239,13 @@
           heroTitle.innerHTML = `A Alta Gastronomia de Eventos <span class="title-accent">Onde Você Estiver.</span>`;
           heroDesc.innerHTML = `<strong>Fratello Gastronomia:</strong> levamos nosso catering ao local da sua preferência, com gastronomia e bebidas personalizadas para eventos sociais e corporativos, feiras, congressos, formaturas, aniversários, casamentos e ativações de marca.`;
         }
+
+        // Crossfade editorial suave ao alternar abas do Hero
+        heroTitle.classList.remove('hero-content-fade');
+        heroDesc.classList.remove('hero-content-fade');
+        void heroTitle.offsetWidth;
+        heroTitle.classList.add('hero-content-fade');
+        heroDesc.classList.add('hero-content-fade');
       });
     });
 
@@ -1427,12 +1448,19 @@
       btn.classList.add('active');
 
       const cards = document.querySelectorAll('.gallery-carousel-track .gallery-card');
+      let visibleIndex = 0;
       cards.forEach(card => {
         const cat = card.getAttribute('data-cat');
+        card.classList.remove('is-filtering-in');
         if (category === 'all' || cat === category) {
           card.style.display = '';
+          card.style.animationDelay = `${Math.min(visibleIndex * 55, 275)}ms`;
+          void card.offsetWidth;
+          card.classList.add('is-filtering-in');
+          visibleIndex++;
         } else {
           card.style.display = 'none';
+          card.style.animationDelay = '';
         }
       });
 
@@ -1512,6 +1540,339 @@
         window.open(defaultUrl, '_blank');
       }
     }
+
+    // =========================================================================
+    // Navegação Premium entre Submenus (Curtain Reveal, Scroll-Spy & Indicador)
+    // =========================================================================
+    (function initLuxuryNavigation() {
+      const veil = document.getElementById('luxuryTransitionVeil');
+      const veilTitle = document.getElementById('luxuryVeilTitle');
+      const navMenu = document.getElementById('navMenu');
+      const indicator = document.getElementById('navSlidingIndicator');
+      const progressBar = document.getElementById('headerProgressBar');
+      const navLinks = Array.from(document.querySelectorAll('.nav-menu .nav-link'));
+      const drawerLinks = Array.from(document.querySelectorAll('.drawer-nav-item'));
+      const sectionIds = ['inicio', 'nichos', 'simulador', 'galeria', 'estrutura', 'depoimentos', 'faq'];
+      const sectionLabels = {
+        inicio: 'A Fratello',
+        nichos: 'Nossos Serviços',
+        simulador: 'Monte seu Evento',
+        galeria: 'Galeria de Experiências',
+        estrutura: 'Casa Fratello',
+        depoimentos: 'Depoimentos',
+        faq: 'Dúvidas Frequentes'
+      };
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let isTransitioning = false;
+      let activeSectionId = 'inicio';
+
+      // --- Indicador deslizante magnético sob o submenu ativo ---
+      function moveNavIndicator(linkEl) {
+        if (!navMenu || !indicator || !linkEl) return;
+        const menuRect = navMenu.getBoundingClientRect();
+        const linkRect = linkEl.getBoundingClientRect();
+        if (linkRect.width === 0) return;
+        navMenu.classList.add('has-indicator');
+        indicator.style.width = `${linkRect.width}px`;
+        indicator.style.transform = `translateX(${linkRect.left - menuRect.left}px)`;
+      }
+
+      function setActiveSection(id) {
+        activeSectionId = id;
+        let activeLink = null;
+        navLinks.forEach(link => {
+          const isMatch = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) activeLink = link;
+        });
+        drawerLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+        });
+        if (activeLink) moveNavIndicator(activeLink);
+      }
+
+      navLinks.forEach(link => {
+        link.addEventListener('mouseenter', () => moveNavIndicator(link));
+      });
+
+      if (navMenu) {
+        navMenu.addEventListener('mouseleave', () => {
+          const currentActive = navLinks.find(l => l.classList.contains('active'));
+          if (currentActive) moveNavIndicator(currentActive);
+        });
+      }
+
+      window.addEventListener('resize', () => {
+        const currentActive = navLinks.find(l => l.classList.contains('active'));
+        if (currentActive) moveNavIndicator(currentActive);
+      });
+
+      // --- Barra de progresso de leitura + Scroll-Spy ---
+      function updateScrollState() {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+        if (progressBar) {
+          progressBar.style.width = `${progress}%`;
+        }
+
+        if (isTransitioning) return;
+
+        const scrollMid = window.scrollY + (header ? header.offsetHeight : 80) + 140;
+        let detected = 'inicio';
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollMid) {
+            detected = id;
+          }
+        }
+        if (detected !== activeSectionId) {
+          setActiveSection(detected);
+        }
+      }
+
+      // --- Coreografia Contínua de Scroll por Seção (Conceito Editorial / Depth Motion) ---
+      const cinemaSections = Array.from(document.querySelectorAll('section.section-hero, section.section'));
+      const staggerSelector = [
+        '.section-badge',
+        '.section-title',
+        '.section-subtitle',
+        '.channel-card',
+        '.simulator-container',
+        '.gallery-filters',
+        '.gallery-carousel-wrapper',
+        '.venue-feature-card',
+        '.venue-feature-card-wide',
+        '.testimonial-card',
+        '.faq-item'
+      ].join(', ');
+
+      function clamp(val, min, max) {
+        return Math.min(max, Math.max(min, val));
+      }
+
+      function revealChapter(sectionEl) {
+        if (!sectionEl || sectionEl.classList.contains('is-chapter-revealed')) return;
+        sectionEl.classList.add('is-chapter-revealed');
+        setTimeout(() => {
+          sectionEl.classList.add('is-chapter-settled');
+        }, 1150);
+      }
+
+      if (!prefersReducedMotion) {
+        cinemaSections.forEach((sec) => {
+          sec.classList.add('cinema-section');
+          if (sec.classList.contains('section-hero')) {
+            sec.classList.add('is-chapter-revealed', 'is-chapter-settled');
+            return;
+          }
+          const items = sec.querySelectorAll(staggerSelector);
+          items.forEach((item, idx) => {
+            item.classList.add('cinema-stagger');
+            item.style.setProperty('--stagger-delay', `${Math.min(idx * 65, 420)}ms`);
+          });
+        });
+      }
+
+      let cinemaRafId = null;
+
+      function renderCinemaScroll() {
+        cinemaRafId = null;
+        if (prefersReducedMotion || isTransitioning) return;
+
+        const vh = window.innerHeight || 800;
+
+        cinemaSections.forEach((sec) => {
+          if (sec.classList.contains('section-nav-prepare') || sec.classList.contains('section-nav-arrived')) {
+            return;
+          }
+
+          const stage = sec.querySelector(':scope > .container, :scope > .hero-wrapper');
+          if (!stage) return;
+
+          const rect = sec.getBoundingClientRect();
+
+          // Hero: saída suave em profundidade ao rolar para baixo
+          if (sec.classList.contains('section-hero')) {
+            const heroExitRaw = clamp((window.scrollY - 30) / Math.max(rect.height * 0.85, 360), 0, 1);
+            const heroExit = heroExitRaw * heroExitRaw;
+
+            if (heroExit > 0.005) {
+              const y = -heroExit * 38;
+              const scale = 1 - heroExit * 0.055;
+              const opacity = 1 - heroExit * 0.65;
+              const blur = heroExit * 2.4;
+              stage.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+              stage.style.opacity = opacity.toFixed(3);
+              stage.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+            } else {
+              stage.style.transform = '';
+              stage.style.opacity = '';
+              stage.style.filter = '';
+            }
+            return;
+          }
+
+          // Progresso de entrada (0 quando a borda entra embaixo -> 1 ao chegar na zona de foco)
+          const rawEnter = clamp((vh * 0.98 - rect.top) / (vh * 0.64), 0, 1);
+          const enter = 1 - Math.pow(1 - rawEnter, 3);
+
+          // Progresso de saída (0 enquanto em leitura -> 1 ao subir para dar espaço à próxima seção)
+          const rawExit = clamp((vh * 0.56 - rect.bottom) / (vh * 0.64), 0, 1);
+          const exit = rawExit * rawExit;
+
+          // Linha de horizonte dourada + aura de foco superior
+          sec.style.setProperty('--horizon', enter.toFixed(3));
+          sec.style.setProperty('--spotlight', (enter * (1 - exit * 0.7)).toFixed(3));
+
+          // Dispara a cascata dos elementos internos do capítulo
+          if (rawEnter >= 0.14) {
+            revealChapter(sec);
+          }
+
+          if (enter < 0.995) {
+            // Entrando: elevação suave, foco e escala progressiva
+            const y = (1 - enter) * 52;
+            const scale = 0.94 + enter * 0.06;
+            const opacity = 0.18 + enter * 0.82;
+            const blur = (1 - enter) * 3.2;
+            stage.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+            stage.style.opacity = opacity.toFixed(3);
+            stage.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+          } else if (exit > 0.005) {
+            // Saindo: recuo elegante em profundidade enquanto a próxima seção sobe
+            const y = -exit * 24;
+            const scale = 1 - exit * 0.045;
+            const opacity = 1 - exit * 0.58;
+            const blur = exit * 1.8;
+            stage.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+            stage.style.opacity = opacity.toFixed(3);
+            stage.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : 'none';
+          } else {
+            // Em destaque total: limpa transform/filter para nitidez máxima e position:sticky fluido
+            stage.style.transform = '';
+            stage.style.opacity = '';
+            stage.style.filter = '';
+          }
+        });
+      }
+
+      function scheduleCinemaFrame() {
+        if (cinemaRafId === null) {
+          cinemaRafId = requestAnimationFrame(renderCinemaScroll);
+        }
+      }
+
+      window.addEventListener('scroll', () => {
+        updateScrollState();
+        scheduleCinemaFrame();
+      }, { passive: true });
+      window.addEventListener('resize', scheduleCinemaFrame);
+      window.addEventListener('load', () => {
+        setActiveSection(activeSectionId);
+        updateScrollState();
+        renderCinemaScroll();
+      });
+      setTimeout(() => {
+        setActiveSection(activeSectionId);
+        renderCinemaScroll();
+      }, 120);
+
+      // --- Transição Editorial de Luxo ao clicar em qualquer submenu ---
+      function navigateToSectionLuxury(targetId) {
+        const targetEl = document.getElementById(targetId);
+        if (!targetEl) return;
+
+        const headerOffset = targetId === 'inicio' ? 0 : (header ? Math.min(header.offsetHeight, 74) : 72);
+        const targetTop = Math.max(0, targetEl.getBoundingClientRect().top + window.scrollY - headerOffset);
+
+        // Garantir capítulo visível na seção destino
+        revealChapter(targetEl);
+        targetEl.style.setProperty('--horizon', '1');
+        targetEl.style.setProperty('--spotlight', '1');
+
+        // Se o usuário já está na seção ou prefere movimento reduzido, faz scroll suave direto
+        if (prefersReducedMotion || !veil || Math.abs(window.scrollY - targetTop) < 35) {
+          window.scrollTo({ top: targetTop, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+          setActiveSection(targetId);
+          return;
+        }
+
+        if (isTransitioning) return;
+        isTransitioning = true;
+
+        // Fecha menus abertos
+        if (dropdownMenu) dropdownMenu.classList.remove('active');
+        if (mobileDrawer && mobileDrawer.classList.contains('active')) closeMobileMenu();
+
+        // Define título editorial do véu
+        if (veilTitle) {
+          veilTitle.textContent = sectionLabels[targetId] || 'Fratello';
+        }
+
+        // Fase 1: Cortina desliza para cobrir a tela
+        veil.classList.remove('is-leaving');
+        veil.style.clipPath = '';
+        void veil.offsetWidth;
+        veil.classList.add('is-entering');
+
+        // Fase 2: Reposiciona silenciosamente sob o véu e prepara a seção de chegada
+        setTimeout(() => {
+          const prevBehavior = document.documentElement.style.scrollBehavior;
+          document.documentElement.style.scrollBehavior = 'auto';
+          window.scrollTo(0, targetTop);
+          document.documentElement.style.scrollBehavior = prevBehavior;
+
+          if (history.replaceState) {
+            history.replaceState(null, '', `#${targetId}`);
+          }
+          setActiveSection(targetId);
+
+          // Limpa inline styles do motor de scroll no alvo para a coreografia de chegada brilhar
+          const targetStage = targetEl.querySelector(':scope > .container, :scope > .hero-wrapper');
+          if (targetStage) {
+            targetStage.style.transform = '';
+            targetStage.style.opacity = '';
+            targetStage.style.filter = '';
+          }
+
+          targetEl.classList.remove('section-nav-arrived');
+          targetEl.classList.add('section-nav-prepare');
+          void targetEl.offsetWidth;
+
+          // Fase 3: Véu sobe revelando a seção com animação de chegada cristalina
+          setTimeout(() => {
+            veil.classList.remove('is-entering');
+            veil.classList.add('is-leaving');
+            targetEl.classList.remove('section-nav-prepare');
+            targetEl.classList.add('section-nav-arrived');
+
+            // Fase 4: Limpeza e retomada da coreografia contínua de scroll
+            setTimeout(() => {
+              veil.classList.remove('is-leaving');
+              isTransitioning = false;
+              updateScrollState();
+              setTimeout(() => {
+                targetEl.classList.remove('section-nav-arrived');
+                renderCinemaScroll();
+              }, 260);
+            }, 460);
+          }, 85);
+        }, 360);
+      }
+
+      // Interceptar cliques em todos os links internos de submenu (#secao)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const targetId = href.slice(1);
+          if (!document.getElementById(targetId)) return;
+          e.preventDefault();
+          navigateToSectionLuxury(targetId);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
